@@ -93,7 +93,10 @@ function main() {
     pricingTitle: "Pricing & Packs",
     galleryTitle: "Gallery",
     defaultTheme: "system",
+    audience: blueprint.audience ?? "General",
+    framework: blueprint.framework ?? "Unknown",
   };
+
 
   const outputFiles = substituteVarsInFiles(mergedFiles, vars);
   

@@ -40,7 +40,7 @@ optional_kits:
 defaults:
   locales: [en, es]
   themes: [system, light, dark]
-  zones: [public, auth, platform, account, legal, offline]
+  zones: [public, auth, app, account, admin, legal, offline]
   patterns: [gallery-first, profile-centric, commerce-enabled]
 verification:
   required: [install, typecheck, test, build, smoke]

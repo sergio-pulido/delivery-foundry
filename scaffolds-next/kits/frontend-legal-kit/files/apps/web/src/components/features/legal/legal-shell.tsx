@@ -1,22 +1,19 @@
-import type { ReactNode } from "react";
+import * as React from "react";
 
-export function LegalShell({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description: string;
-  children?: ReactNode;
+export function LegalShell({ 
+  title, 
+  description, 
+  children 
+}: { 
+  title?: string; 
+  description?: string; 
+  children?: React.ReactNode 
 }) {
   return (
-    <main className="page-shell">
-      <section className="hero-card" style={{ maxWidth: 860 }}>
-        <div className="eyebrow">Legal</div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-        {children ? <div style={{ marginTop: 24 }}>{children}</div> : null}
-      </section>
-    </main>
+    <div className="legal-shell">
+      {title && <h1>{title}</h1>}
+      {description && <p>{description}</p>}
+      <main>{children}</main>
+    </div>
   );
 }

@@ -1,21 +1,10 @@
-import Link from "next/link";
+import * as React from "react";
 
-export function GalleryCard({
-  id,
-  title,
-  subtitle,
-}: {
-  id: string;
-  title: string;
-  subtitle: string;
-}) {
+export function GalleryCard({ id, title }: { id: string; title: string }) {
   return (
-    <Link href={`/gallery/${id}`} className="gallery-card">
-      <div className="gallery-card__image" />
-      <div className="gallery-card__body">
-        <h3>{title}</h3>
-        <p>{subtitle}</p>
-      </div>
-    </Link>
+    <div className="gallery-card">
+      <h3>{title}</h3>
+      <p>ID: {id}</p>
+    </div>
   );
 }

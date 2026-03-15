@@ -1,22 +1,22 @@
-import type { ReactNode } from "react";
+import * as React from "react";
 
-export function AccountSection({
-  eyebrow,
-  title,
-  description,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  children?: ReactNode;
+export function AccountSection({ 
+  title, 
+  eyebrow, 
+  description, 
+  children 
+}: { 
+  title: string; 
+  eyebrow?: string; 
+  description?: string; 
+  children?: React.ReactNode 
 }) {
   return (
-    <section className="hero-card">
-      <div className="eyebrow">{eyebrow}</div>
-      <h1>{title}</h1>
-      <p>{description}</p>
-      {children ? <div style={{ marginTop: 24 }}>{children}</div> : null}
+    <section>
+      {eyebrow && <p>{eyebrow}</p>}
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+      {children}
     </section>
   );
 }

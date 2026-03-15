@@ -2,7 +2,11 @@
   "name": "{{projectName}}",
   "private": true,
   "version": "0.1.0",
-  "packageManager": "{{packageManager}}@latest",
+  "packageManager": "{{packageManager}}@{{packageManagerVersion}}",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
@@ -13,7 +17,7 @@
     "verify": "{{packageManager}} run check && {{packageManager}} run build"
   },
   "devDependencies": {
-    "turbo": "^2.0.0",
-    "typescript": "^5.8.0"
+    "turbo": "^2.8.17",
+    "typescript": "^5.9.3"
   }
 }

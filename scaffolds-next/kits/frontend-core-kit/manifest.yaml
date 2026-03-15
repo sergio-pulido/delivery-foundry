@@ -1,0 +1,35 @@
+id: frontend-core-kit
+kind: frontend
+purpose: foundational Next.js App Router structure and common UX patterns
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+  - b2b-marketing-app
+  - b2c-marketing-app
+required_vars:
+  - projectName
+  - packageScope
+  - appTitle
+  - appDescription
+  - defaultLocale
+creates:
+  - apps/web/package.json
+  - apps/web/tsconfig.json
+  - apps/web/next.config.ts
+  - apps/web/src/app/layout.tsx
+  - apps/web/src/app/page.tsx
+  - apps/web/src/app/globals.css
+  - apps/web/src/components/ui/
+  - apps/web/src/components/layout/
+  - apps/web/src/components/features/
+  - apps/web/src/lib/
+  - apps/web/src/hooks/
+  - apps/web/src/config/
+  - apps/web/src/providers/
+  - apps/web/src/styles/
+  - apps/web/public/
+verification:
+  - app typechecks
+  - app builds
+  - root page exists
+  - globals.css exists

@@ -1,0 +1,19 @@
+id: frontend-gallery-kit
+kind: frontend
+purpose: gallery browsing, detail views, and relational media cards
+applies_to:
+  - b2c-platform-app
+optional_for:
+  - b2c-marketing-app
+required_vars:
+  - galleryTitle
+creates:
+  - apps/web/src/app/(platform)/gallery/page.tsx
+  - apps/web/src/app/(platform)/gallery/[id]/page.tsx
+  - apps/web/src/components/features/gallery/gallery-grid.tsx
+  - apps/web/src/components/features/gallery/gallery-card.tsx
+  - apps/web/src/components/features/gallery/gallery-detail.tsx
+verification:
+  - gallery index exists
+  - gallery detail exists
+  - gallery components exist

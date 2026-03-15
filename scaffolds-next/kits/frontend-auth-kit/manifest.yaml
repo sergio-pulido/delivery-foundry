@@ -1,0 +1,20 @@
+id: frontend-auth-kit
+kind: frontend
+purpose: authentication UI routes and starter forms
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+optional_for:
+  - b2b-marketing-app
+  - b2c-marketing-app
+required_vars:
+  - appTitle
+creates:
+  - apps/web/src/app/(auth)/sign-in/page.tsx
+  - apps/web/src/app/(auth)/sign-up/page.tsx
+  - apps/web/src/app/(auth)/forgot-password/page.tsx
+  - apps/web/src/components/features/auth/auth-card.tsx
+verification:
+  - sign-in route exists
+  - sign-up route exists
+  - forgot-password route exists

@@ -1,0 +1,3 @@
+galleryTitle:
+  type: string
+  example: Gallery

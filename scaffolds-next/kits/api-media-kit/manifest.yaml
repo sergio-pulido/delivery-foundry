@@ -1,0 +1,17 @@
+id: api-media-kit
+kind: backend
+purpose: media/file handling starter module with upload metadata boundaries
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - mediaBucketName
+creates:
+  - apps/api/src/modules/media/routes/media.routes.ts
+  - apps/api/src/modules/media/service/media.service.ts
+  - apps/api/src/modules/media/repository/media.repository.ts
+  - apps/api/tests/integration/media.test.ts
+verification:
+  - media routes exist
+  - media service exists
+  - media repository exists

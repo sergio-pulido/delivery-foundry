@@ -1,0 +1,3 @@
+aiMode:
+  type: string
+  example: assistive

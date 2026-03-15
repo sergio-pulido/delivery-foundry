@@ -1,0 +1,3 @@
+bookingEntityName:
+  type: string
+  example: session

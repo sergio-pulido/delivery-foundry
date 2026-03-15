@@ -1,0 +1,15 @@
+projectName:
+  type: string
+  example: lifedrawing-platform
+
+packageScope:
+  type: string
+  example: lifedrawing
+
+apiTitle:
+  type: string
+  example: Life Drawing API
+
+defaultPortApi:
+  type: number
+  default: 3001

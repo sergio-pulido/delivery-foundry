@@ -1,0 +1,3 @@
+authModel:
+  type: string
+  example: session

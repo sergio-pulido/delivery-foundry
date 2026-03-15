@@ -1,0 +1,7 @@
+id: pwa-overlay
+kind: capability
+effects:
+  - add manifest
+  - add service worker registration
+  - add offline route
+  - add public icon placeholders

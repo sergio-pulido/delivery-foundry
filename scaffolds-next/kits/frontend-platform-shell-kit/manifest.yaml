@@ -1,0 +1,29 @@
+id: frontend-platform-shell-kit
+kind: frontend
+purpose: authenticated platform shell with navigation, dashboard, breadcrumbs, and account area
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+required_vars:
+  - appTitle
+  - dashboardTitle
+  - workspaceLabel
+creates:
+  - apps/web/src/app/(platform)/layout.tsx
+  - apps/web/src/app/(platform)/page.tsx
+  - apps/web/src/app/(platform)/dashboard/page.tsx
+  - apps/web/src/app/(platform)/workspace/page.tsx
+  - apps/web/src/app/account/profile/page.tsx
+  - apps/web/src/app/account/security/page.tsx
+  - apps/web/src/app/account/preferences/page.tsx
+  - apps/web/src/components/layout/shell/app-shell.tsx
+  - apps/web/src/components/navigation/top-nav.tsx
+  - apps/web/src/components/navigation/side-nav.tsx
+  - apps/web/src/components/navigation/breadcrumbs.tsx
+  - apps/web/src/components/features/dashboard/welcome-panel.tsx
+  - apps/web/src/config/navigation.ts
+verification:
+  - platform layout exists
+  - dashboard route exists
+  - account routes exist
+  - navigation config exists

@@ -1,0 +1,19 @@
+id: frontend-legal-kit
+kind: frontend
+purpose: legal and support pages for public/product surfaces
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+  - b2b-marketing-app
+  - b2c-marketing-app
+creates:
+  - apps/web/src/app/legal/page.tsx
+  - apps/web/src/app/legal/privacy/page.tsx
+  - apps/web/src/app/legal/terms/page.tsx
+  - apps/web/src/app/legal/cookies/page.tsx
+  - apps/web/src/components/features/legal/legal-shell.tsx
+verification:
+  - legal index exists
+  - privacy page exists
+  - terms page exists
+  - cookies page exists

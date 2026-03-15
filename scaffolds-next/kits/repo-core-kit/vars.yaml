@@ -1,0 +1,25 @@
+projectName:
+  type: string
+  example: lifedrawing-platform
+
+packageScope:
+  type: string
+  example: lifedrawing
+
+packageManager:
+  type: enum
+  allowed: [pnpm, bun]
+  default: pnpm
+
+repoType:
+  type: enum
+  allowed: [frontend-app, marketing-app, api-service, monorepo]
+  default: monorepo
+
+defaultPortWeb:
+  type: number
+  default: 3000
+
+defaultPortApi:
+  type: number
+  default: 3001

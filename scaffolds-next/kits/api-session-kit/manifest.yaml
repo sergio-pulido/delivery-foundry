@@ -1,0 +1,16 @@
+id: api-session-kit
+kind: backend
+purpose: session helpers and request-level session access boundaries
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - sessionCookieName
+creates:
+  - apps/api/src/modules/session/service/session.service.ts
+  - apps/api/src/modules/session/policy/session.policy.ts
+  - apps/api/src/lib/session.ts
+verification:
+  - session service exists
+  - session policy exists
+  - session helper exists

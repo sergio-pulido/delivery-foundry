@@ -1,0 +1,18 @@
+id: frontend-admin-kit
+kind: frontend
+purpose: admin and backoffice starter area
+applies_to:
+  - b2b-platform-app
+optional_for:
+  - b2c-platform-app
+creates:
+  - apps/web/src/app/admin/page.tsx
+  - apps/web/src/app/admin/users/page.tsx
+  - apps/web/src/app/admin/settings/page.tsx
+  - apps/web/src/app/admin/roles/page.tsx
+  - apps/web/src/components/features/admin/admin-section.tsx
+verification:
+  - admin index exists
+  - admin users page exists
+  - admin settings page exists
+  - admin roles page exists

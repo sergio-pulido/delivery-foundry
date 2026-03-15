@@ -1,0 +1,11 @@
+appTitle:
+  type: string
+  example: Life Drawing Barcelona
+
+dashboardTitle:
+  type: string
+  example: Welcome back
+
+workspaceLabel:
+  type: string
+  example: Workspace

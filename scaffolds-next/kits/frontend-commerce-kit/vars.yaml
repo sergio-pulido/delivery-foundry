@@ -1,0 +1,3 @@
+pricingTitle:
+  type: string
+  example: Pricing & Packs

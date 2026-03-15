@@ -1,0 +1,24 @@
+name: lifedrawing-platform
+type: b2c-platform-app
+target_path: clients/lifedrawingbarcelona/lifedrawing-platform
+package_manager: pnpm
+brand:
+  title: Life Drawing Barcelona
+locales: [en, es]
+themes: [system, light, dark]
+extra_kits:
+  - frontend-gallery-kit
+  - frontend-commerce-kit
+  - api-booking-kit
+  - api-media-kit
+  - api-ai-assist-kit
+domain_overlays:
+  - sessions
+  - artists
+  - models
+  - artworks
+  - coupons
+  - bookings
+  - check-ins
+verification:
+  mode: strict

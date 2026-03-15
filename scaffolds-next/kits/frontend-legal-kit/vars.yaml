@@ -1,0 +1,3 @@
+legalPlaceholder:
+  type: string
+  default: Replace this scaffolded legal text with project-specific content.

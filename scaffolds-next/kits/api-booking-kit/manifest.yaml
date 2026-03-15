@@ -1,0 +1,17 @@
+id: api-booking-kit
+kind: backend
+purpose: bookings, reservation, and check-in starter module
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - bookingEntityName
+creates:
+  - apps/api/src/modules/booking/routes/booking.routes.ts
+  - apps/api/src/modules/booking/service/booking.service.ts
+  - apps/api/src/modules/booking/repository/booking.repository.ts
+  - apps/api/tests/integration/booking.test.ts
+verification:
+  - booking routes exist
+  - booking service exists
+  - booking repository exists

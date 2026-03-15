@@ -1,0 +1,17 @@
+id: api-ai-assist-kit
+kind: backend
+purpose: narrow assistive AI boundaries with provider abstraction and analysis placeholders
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - aiMode
+creates:
+  - apps/api/src/modules/ai/routes/ai.routes.ts
+  - apps/api/src/modules/ai/service/ai.service.ts
+  - apps/api/src/modules/ai/repository/ai.repository.ts
+  - apps/api/tests/integration/ai.test.ts
+verification:
+  - ai routes exist
+  - ai service exists
+  - ai repository exists

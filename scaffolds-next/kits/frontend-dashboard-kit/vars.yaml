@@ -1,0 +1,3 @@
+dashboardTitle:
+  type: string
+  example: Welcome back

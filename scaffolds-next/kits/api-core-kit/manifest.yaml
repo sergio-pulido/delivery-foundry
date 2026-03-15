@@ -1,0 +1,28 @@
+id: api-core-kit
+kind: backend
+purpose: foundational API service structure with config, app bootstrap, health routes, db layer, and test harness
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - projectName
+  - packageScope
+  - apiTitle
+  - defaultPortApi
+creates:
+  - apps/api/package.json
+  - apps/api/tsconfig.json
+  - apps/api/src/server.ts
+  - apps/api/src/app.ts
+  - apps/api/src/config/env.ts
+  - apps/api/src/db/client.ts
+  - apps/api/src/lib/http.ts
+  - apps/api/src/lib/errors.ts
+  - apps/api/src/modules/health/routes/health.routes.ts
+  - apps/api/src/modules/health/service/health.service.ts
+  - apps/api/tests/integration/health.test.ts
+verification:
+  - api package exists
+  - app bootstrap exists
+  - health route exists
+  - integration test exists

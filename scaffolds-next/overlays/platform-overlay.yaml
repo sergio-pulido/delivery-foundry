@@ -1,0 +1,8 @@
+id: platform-overlay
+kind: product-shape
+applies_to: [b2b-platform-app, b2c-platform-app]
+effects:
+  - include authenticated shell
+  - include dashboard
+  - include account area
+  - include app nav destinations and placeholders

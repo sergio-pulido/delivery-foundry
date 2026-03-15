@@ -1,0 +1,13 @@
+{
+  "name": "@engineering-os/api-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/server.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"Add your linter here\"",
+    "check": "bun run typecheck && bun run test"
+  }
+}

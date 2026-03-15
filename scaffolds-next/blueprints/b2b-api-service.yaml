@@ -1,0 +1,45 @@
+version: 1
+type: b2b-api-service
+kind: api-service
+audience: business/internal operators
+runtime: bun
+framework: hono
+database: postgresql+drizzle
+required_kits:
+  - repo-core-kit
+  - repo-agent-kit
+  - repo-ci-kit
+  - repo-gh-kit
+  - repo-docker-kit
+  - repo-docs-kit
+  - repo-env-kit
+  - repo-quality-kit
+  - api-core-kit
+  - api-auth-kit
+  - api-session-kit
+  - api-organization-kit
+  - api-admin-kit
+  - api-audit-kit
+  - api-openapi-kit
+  - shared-types-kit
+  - shared-validation-kit
+  - shared-config-kit
+default_overlays:
+  - b2b-overlay
+optional_kits:
+  - api-billing-kit
+  - api-booking-kit
+  - api-media-kit
+  - api-ai-assist-kit
+defaults:
+  modules:
+    - auth
+    - users
+    - organizations
+    - roles
+    - admin
+    - audit
+    - health
+  auth_model: session+rbac
+verification:
+  required: [install, typecheck, test, build, smoke]

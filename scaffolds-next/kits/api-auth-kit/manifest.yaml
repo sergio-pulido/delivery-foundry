@@ -1,0 +1,17 @@
+id: api-auth-kit
+kind: backend
+purpose: starter auth module with route/service/policy boundaries
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - authModel
+creates:
+  - apps/api/src/modules/auth/routes/auth.routes.ts
+  - apps/api/src/modules/auth/service/auth.service.ts
+  - apps/api/src/modules/auth/policy/auth.policy.ts
+  - apps/api/tests/integration/auth.test.ts
+verification:
+  - auth routes exist
+  - auth service exists
+  - auth policy exists

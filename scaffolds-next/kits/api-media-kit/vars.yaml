@@ -1,0 +1,3 @@
+mediaBucketName:
+  type: string
+  example: app-media

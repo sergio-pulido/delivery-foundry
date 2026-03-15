@@ -1,0 +1,21 @@
+id: repo-agent-kit
+kind: repo
+purpose: agent-facing governance and execution control
+applies_to:
+  - frontend-app
+  - marketing-app
+  - api-service
+required_vars:
+  - targetRepoPattern
+creates:
+  - AGENTS.md
+  - SESSION_PROMPT.md
+  - .codex/README.md
+  - .codex/system.md
+  - .codex/workflow.md
+  - .codex/definition-of-done.md
+  - .codex/prompts/workspace-master.md
+verification:
+  - AGENTS.md exists
+  - .codex exists
+  - definition-of-done exists

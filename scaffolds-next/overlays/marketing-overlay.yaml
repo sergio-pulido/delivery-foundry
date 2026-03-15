@@ -1,0 +1,7 @@
+id: marketing-overlay
+kind: product-shape
+applies_to: [b2b-marketing-app, b2c-marketing-app]
+effects:
+  - include public shell
+  - include hero/sections/legal/support
+  - remove authenticated app shell by default

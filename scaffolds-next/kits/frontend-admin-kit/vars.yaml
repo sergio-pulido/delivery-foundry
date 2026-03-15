@@ -1,0 +1,3 @@
+adminLabel:
+  type: string
+  default: Admin

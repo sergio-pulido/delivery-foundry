@@ -1,0 +1,6 @@
+id: i18n-overlay
+kind: capability
+effects:
+  - add English and Spanish dictionaries
+  - add locale switch support
+  - add i18n provider

@@ -1,0 +1,3 @@
+targetRepoPattern:
+  type: string
+  example: clients/<client>/<project>

@@ -1,0 +1,7 @@
+currency:
+  type: string
+  example: EUR
+
+defaultPackName:
+  type: string
+  example: Starter Pack

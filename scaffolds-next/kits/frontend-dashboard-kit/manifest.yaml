@@ -1,0 +1,16 @@
+id: frontend-dashboard-kit
+kind: frontend
+purpose: welcome dashboard cards and quick-start platform surfaces
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+required_vars:
+  - dashboardTitle
+creates:
+  - apps/web/src/app/(platform)/dashboard/page.tsx
+  - apps/web/src/components/features/dashboard/metric-card.tsx
+  - apps/web/src/components/features/dashboard/quick-actions.tsx
+verification:
+  - dashboard page exists
+  - metric card exists
+  - quick actions exists

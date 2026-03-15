@@ -1,0 +1,17 @@
+id: frontend-account-kit
+kind: frontend
+purpose: account area with profile, security, and preferences starter pages
+applies_to:
+  - b2b-platform-app
+  - b2c-platform-app
+required_vars:
+  - appTitle
+creates:
+  - apps/web/src/app/account/profile/page.tsx
+  - apps/web/src/app/account/security/page.tsx
+  - apps/web/src/app/account/preferences/page.tsx
+  - apps/web/src/components/features/account/account-section.tsx
+verification:
+  - account profile route exists
+  - account security route exists
+  - account preferences route exists

@@ -1,0 +1,7 @@
+id: b2c-overlay
+kind: audience
+applies_to: [b2c-api-service, b2c-platform-app, b2c-marketing-app]
+effects:
+  - add consumer/profile/community emphasis
+  - favor gallery/discovery/profile navigation
+  - default copy tone is more product/community-oriented

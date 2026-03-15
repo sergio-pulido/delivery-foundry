@@ -1,0 +1,3 @@
+galleryEntityName:
+  type: string
+  example: artwork

@@ -1,0 +1,7 @@
+id: b2b-overlay
+kind: audience
+applies_to: [b2b-api-service, b2b-platform-app, b2b-marketing-app]
+effects:
+  - add org/admin/backoffice emphasis
+  - include stronger roles/permissions placeholders
+  - default navigation includes admin/workspace concepts

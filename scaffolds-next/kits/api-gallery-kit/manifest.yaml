@@ -1,0 +1,18 @@
+id: api-gallery-kit
+kind: backend
+purpose: gallery/artwork relational backend starter module
+applies_to:
+  - b2c-api-service
+optional_for:
+  - b2b-api-service
+required_vars:
+  - galleryEntityName
+creates:
+  - apps/api/src/modules/gallery/routes/gallery.routes.ts
+  - apps/api/src/modules/gallery/service/gallery.service.ts
+  - apps/api/src/modules/gallery/repository/gallery.repository.ts
+  - apps/api/tests/integration/gallery.test.ts
+verification:
+  - gallery routes exist
+  - gallery service exists
+  - gallery repository exists

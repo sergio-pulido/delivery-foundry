@@ -1,0 +1,38 @@
+id: repo-core-kit
+kind: repo
+purpose: baseline repository structure and shared root files
+applies_to:
+  - frontend-app
+  - marketing-app
+  - api-service
+required_vars:
+  - projectName
+  - packageScope
+  - packageManager
+  - repoType
+  - defaultPortWeb
+  - defaultPortApi
+creates:
+  - README.md
+  - package.json
+  - turbo.json
+  - tsconfig.base.json
+  - .editorconfig
+  - .gitignore
+  - .npmrc
+  - Makefile
+  - .env.example
+  - docs/specs/
+  - docs/decisions/
+  - docs/walkthroughs/
+  - scripts/
+  - packages/
+post_generate:
+  - substitute project variables
+  - ensure package manager fields are aligned
+  - verify root scripts exist
+verification:
+  - root package.json exists
+  - turbo.json exists
+  - tsconfig.base.json exists
+  - Makefile exists

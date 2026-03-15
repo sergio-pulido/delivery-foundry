@@ -1,0 +1,6 @@
+id: theme-overlay
+kind: capability
+effects:
+  - add Auto/Light/Dark themes
+  - add theme provider
+  - add CSS variable setup

@@ -1,0 +1,18 @@
+id: api-billing-kit
+kind: backend
+purpose: billing, packs, credits, and purchase starter module
+applies_to:
+  - b2b-api-service
+  - b2c-api-service
+required_vars:
+  - currency
+  - defaultPackName
+creates:
+  - apps/api/src/modules/billing/routes/billing.routes.ts
+  - apps/api/src/modules/billing/service/billing.service.ts
+  - apps/api/src/modules/billing/repository/billing.repository.ts
+  - apps/api/tests/integration/billing.test.ts
+verification:
+  - billing routes exist
+  - billing service exists
+  - billing repository exists

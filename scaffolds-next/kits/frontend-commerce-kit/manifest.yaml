@@ -1,0 +1,19 @@
+id: frontend-commerce-kit
+kind: frontend
+purpose: pricing, checkout, and wallet/coupon starter surfaces
+applies_to:
+  - b2c-platform-app
+optional_for:
+  - b2b-platform-app
+required_vars:
+  - pricingTitle
+creates:
+  - apps/web/src/app/(platform)/pricing/page.tsx
+  - apps/web/src/app/(platform)/checkout/page.tsx
+  - apps/web/src/app/(platform)/wallet/page.tsx
+  - apps/web/src/components/features/commerce/pricing-cards.tsx
+  - apps/web/src/components/features/commerce/wallet-panel.tsx
+verification:
+  - pricing page exists
+  - checkout page exists
+  - wallet page exists

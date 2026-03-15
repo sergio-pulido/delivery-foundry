@@ -1,0 +1,3 @@
+sessionCookieName:
+  type: string
+  example: app_session

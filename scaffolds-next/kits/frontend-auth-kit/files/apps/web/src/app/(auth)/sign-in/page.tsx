@@ -4,21 +4,29 @@ import { AuthCard } from "@/components/features/auth/auth-card";
 export default function SignInPage() {
   return (
     <AuthCard
-      title="Sign in"
-      description="Starter authentication screen generated from the scaffold system."
+      title="Welcome back"
+      description="Sign in to your account to continue."
     >
-      <form className="stack-16">
-        <input className="input" placeholder="Email" type="email" />
-        <input className="input" placeholder="Password" type="password" />
-        <button className="button-primary" type="submit">Sign in</button>
+      <form className="space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="email" className="text-body-sm font-semibold text-foreground/80">Email</label>
+          <input id="email" className="input-field" placeholder="name@company.com" type="email" />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="text-body-sm font-semibold text-foreground/80">Password</label>
+            <Link href="/forgot-password" className="text-body-sm link">Forgot?</Link>
+          </div>
+          <input id="password" className="input-field" placeholder="••••••••" type="password" />
+        </div>
+        <button className="btn-primary w-full" type="submit">Sign in</button>
       </form>
 
-      <div style={{ marginTop: 16, fontSize: 14 }}>
-        <Link href="/forgot-password">Forgot password?</Link>
-      </div>
-
-      <div style={{ marginTop: 8, fontSize: 14 }}>
-        Don’t have an account? <Link href="/sign-up">Sign up</Link>
+      <div className="mt-6 text-center">
+        <span className="text-body-sm text-muted-foreground">
+          Don&apos;t have an account?{" "}
+          <Link href="/sign-up" className="link">Create one</Link>
+        </span>
       </div>
     </AuthCard>
   );

@@ -1,15 +1,22 @@
 import type { ReactNode } from "react";
+import type { ShellSection } from "@/config/navigation";
 import { TopNav } from "@/components/navigation/top-nav";
 import { SideNav } from "@/components/navigation/side-nav";
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  section = "workspace",
+}: {
+  children: ReactNode;
+  section?: ShellSection;
+}) {
   return (
-    <div className="min-h-screen bg-accent/50">
-      <TopNav />
-      <div className="flex h-[calc(100vh-72px)] overflow-hidden">
-        <SideNav />
-        <main className="flex-1 overflow-y-auto p-6 md:p-10">
-          <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen" style={{ background: "var(--surface)" }}>
+      <TopNav section={section} />
+      <div className="flex">
+        <SideNav section={section} />
+        <main className="flex-1 min-h-[calc(100vh-3.5rem)] overflow-y-auto">
+          <div className="page-container animate-fade-in">
             {children}
           </div>
         </main>
@@ -17,4 +24,3 @@ export function AppShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
-

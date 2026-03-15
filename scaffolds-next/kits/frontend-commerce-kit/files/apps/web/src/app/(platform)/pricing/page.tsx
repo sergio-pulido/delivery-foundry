@@ -3,13 +3,14 @@ import { PricingCards } from "@/components/features/commerce/pricing-cards";
 
 export default function PricingPage() {
   return (
-    <div className="stack-24">
-      <Breadcrumbs items={[{ label: "{{pricingTitle}}" }]} />
-      <section className="hero-card">
-        <div className="eyebrow">Commerce</div>
-        <h1>{{pricingTitle}}</h1>
-        <p>Starter pricing and packs page generated from the scaffold system.</p>
-      </section>
+    <div className="space-y-8">
+      <div className="page-header">
+        <div className="section-label">Commerce</div>
+        <h1 className="page-title">{"{{pricingTitle}}"}</h1>
+        <p className="page-description">
+          Choose the plan that works best for your needs. All plans include core features.
+        </p>
+      </div>
       <PricingCards />
     </div>
   );

@@ -8,18 +8,18 @@
 
 > **Goal**: Clean up tech debt, remove dead files, write missing docs.
 
-- [ ] **Delete one-shot fix scripts** from `generator/`:
+- [X] **Delete one-shot fix scripts** from `generator/`:
   - `fix-generator.sh`, `fix-generated-monorepo.sh`, `fix-frontend-aliases.sh`
-- [ ] **Delete empty placeholder files** from `generator/`:
+- [ ] **Populate empty placeholder files** from `generator/`:
   - `contract.md`, `bootstrap-prompt.md`, `verification-matrix.md`, `workspace-prompt.md`, `variables-schema.yaml`
-- [ ] **Write root `README.md`** — project description, architecture overview, quick start
-- [ ] **Create root `Makefile`** — common commands (generate, typecheck, clean, verify)
-- [ ] **Populate `docs/system-overview.md`** — architecture diagram and component explanations
-- [ ] **Populate `docs/generator-architecture.md`** — pipeline stages and extension points
-- [ ] **Populate `docs/output-contract.md`** — what a generated project must contain
-- [ ] **Populate `docs/implementation-order.md`** — phased kit implementation roadmap
-- [ ] **Decide on `kits/catalog/`** — either populate with machine-readable entries or delete (38 empty YAMLs)
-- [ ] **Delete or replace `docs/kits-catalog.md`** — now superseded by `kits/README.md`
+- [X] **Write root `README.md`** — project description, architecture overview, quick start
+- [X] **Create root `Makefile`** — common commands (generate, typecheck, clean, verify)
+- [X] **Populate `docs/system-overview.md`** — architecture diagram and component explanations
+- [X] **Populate `docs/generator-architecture.md`** — pipeline stages and extension points
+- [X] **Populate `docs/output-contract.md`** — what a generated project must contain
+- [X] **Populate `docs/implementation-order.md`** — phased kit implementation roadmap
+- [ ] **Populate `kits/catalog/`** — with machine-readable entries (38 empty YAMLs)
+- [X] **Populate `docs/kits-catalog.md`** — now superseded by `kits/README.md`
 - [ ] **Create reusable scripts** in `scripts/`:
   - `scripts/generate-demo.sh` — quick demo app generation
   - `scripts/verify-all-kits.sh` — validate every kit has manifest + files

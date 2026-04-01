@@ -19,6 +19,7 @@ It consolidates material that previously lived across:
 - `TASK_CONTRACTS.md`
 - `DEFINITION_OF_DONE.md`
 - `FAILURE_RECOVERY.md`
+- `LEARNING_AND_MEMORY.md`
 - `ARCHITECTURE_DECISIONS.md`
 - `REFACTOR_VS_PATCH.md`
 - `SCOPE_CONTROL.md`
@@ -33,6 +34,10 @@ It consolidates material that previously lived across:
 - `OBSERVABILITY.md`
 - `POLICY_AS_CODE.md`
 - `TECHNOLOGY_RADAR.md`
+
+## Audits and provenance
+
+- `AGENT_DEVELOPMENT_OS_AUDIT.md`
 
 ## Provenance
 

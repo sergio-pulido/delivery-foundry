@@ -15,10 +15,11 @@ This file records the main legacy inputs merged into `engineering-os-v1`.
 - `03-decisions/architecture-decision-trees.md` → `ARCHITECTURE_DECISIONS.md`
 - `03-decisions/refactor-vs-patch.md` → `REFACTOR_VS_PATCH.md`
 - `03-decisions/scope-control.md` → `SCOPE_CONTROL.md`
+- `04-stack/stack-overview.md` → `MASTER_STACK.md` and `docs/templates/STACK_PROFILE_TEMPLATE.md`
 - `05-recipes/*` → `docs/recipes/*`
 - `06-templates/adr-template.md` → existing `docs/templates/ADR_TEMPLATE.md`
 - `06-templates/spec-template.md` → existing `docs/templates/SPEC_TEMPLATE.md`
-- `09-memory/*` → distilled into standards and left out as a standalone canon to avoid stale memory docs
+- `09-memory/*` → `LEARNING_AND_MEMORY.md`
 
 ## Imported from `standards/it-os/v3/`
 

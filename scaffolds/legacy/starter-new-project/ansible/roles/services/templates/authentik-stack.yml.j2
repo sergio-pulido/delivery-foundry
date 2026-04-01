@@ -1,0 +1,124 @@
+version: '3.8'
+
+services:
+  postgresql:
+    image: postgres:15-alpine
+    volumes:
+      - authentik_postgresql:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_PASSWORD={{ authentik_postgresql_password }}
+      - POSTGRES_USER=authentik
+      - POSTGRES_DB=authentik
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authentik"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+
+  redis:
+    image: redis:7-alpine
+    command: --save 60 1 --loglevel warning --requirepass {{ authentik_redis_password }}
+    volumes:
+      - authentik_redis:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  server:
+    image: ghcr.io/goauthentik/server:{{ authentik_image_version }}
+    environment:
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_REDIS__PASSWORD: {{ authentik_redis_password }}
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: {{ authentik_postgresql_password }}
+      AUTHENTIK_SECRET_KEY: {{ authentik_secret_key }}
+    volumes:
+      - authentik_media:/media
+      - authentik_custom_templates:/templates
+    networks:
+      - internal
+      - traefik-public
+    depends_on:
+      - postgresql
+      - redis
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.authentik.rule=Host(`{{ authentik_host }}`)"
+        - "traefik.http.routers.authentik.entrypoints=websecure"
+        - "traefik.http.routers.authentik.tls.certresolver=letsencrypt"
+        - "traefik.http.services.authentik.loadbalancer.server.port=9000"
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+
+  worker:
+    image: ghcr.io/goauthentik/server:{{ authentik_image_version }}
+    command: worker
+    environment:
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_REDIS__PASSWORD: {{ authentik_redis_password }}
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: {{ authentik_postgresql_password }}
+      AUTHENTIK_SECRET_KEY: {{ authentik_secret_key }}
+    volumes:
+      - authentik_media:/media
+      - authentik_custom_templates:/templates
+    networks:
+      - internal
+    depends_on:
+      - postgresql
+      - redis
+      - server
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+
+volumes:
+  authentik_postgresql:
+  authentik_redis:
+  authentik_media:
+  authentik_custom_templates:
+
+networks:
+  internal:
+    driver: overlay
+  traefik-public:
+    external: true 

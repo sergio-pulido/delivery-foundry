@@ -1,0 +1,88 @@
+---
+# General
+domain_name: "example.com"
+admin_email: "admin@example.com"
+timezone: "UTC"
+
+# Docker
+docker_edition: "ce"
+docker_package: "docker-{{ docker_edition }}"
+docker_compose_version: "2.23.3"
+
+# Traefik
+traefik_image_version: "2.10.5"
+traefik_dashboard_enabled: true
+traefik_dashboard_host: "traefik.{{ domain_name }}"
+traefik_dashboard_users: "admin:$apr1$somesalt$6YCDilfyHdVJjP6At.FUj." # admin:admin - change this in production
+
+# Authentik
+authentik_image_version: "2023.10.5"
+authentik_host: "auth.{{ domain_name }}"
+authentik_secret_key: "change_this_to_a_secure_random_string"
+authentik_postgresql_password: "change_this_to_a_secure_password"
+authentik_redis_password: "change_this_to_a_secure_password"
+
+# Portainer
+portainer_image_version: "2.19.4"
+portainer_host: "portainer.{{ domain_name }}"
+
+# Sentry
+sentry_image_version: "23.12.0"
+sentry_host: "sentry.{{ domain_name }}"
+sentry_secret_key: "change_this_to_a_secure_random_string"
+sentry_postgresql_password: "change_this_to_a_secure_password"
+sentry_redis_password: "change_this_to_a_secure_password"
+
+# Mailhog
+mailhog_image_version: "v1.0.1"
+mailhog_host: "mail.{{ domain_name }}"
+
+# MinIO
+minio_image_version: "RELEASE.2023-11-15T20-43-25Z"
+minio_host: "minio.{{ domain_name }}"
+minio_admin_user: "minioadmin"
+minio_admin_password: "change_this_to_a_secure_password"
+
+# n8n
+n8n_image_version: "1.23.0"
+n8n_host: "n8n.{{ domain_name }}"
+n8n_postgresql_password: "change_this_to_a_secure_password"
+
+# Monitoring
+prometheus_image_version: "v2.48.0"
+loki_image_version: "2.9.2"
+grafana_image_version: "10.2.2"
+grafana_host: "grafana.{{ domain_name }}"
+grafana_admin_password: "change_this_to_a_secure_password"
+vector_image_version: "0.33.0"
+falco_image_version: "0.36.0"
+zabbix_image_version: "6.4.8"
+zabbix_host: "zabbix.{{ domain_name }}"
+zabbix_postgresql_password: "change_this_to_a_secure_password"
+
+# Security
+ufw_allow_ports:
+  - { port: "22", proto: "tcp" }
+  - { port: "80", proto: "tcp" }
+  - { port: "443", proto: "tcp" }
+
+fail2ban_enabled: true
+fail2ban_bantime: "1h"
+fail2ban_findtime: "10m"
+fail2ban_maxretry: 5
+
+crowdsec_enabled: true
+crowdsec_version: "1.5.5"
+
+# GitLab Runner
+gitlab_runner_enabled: true
+gitlab_runner_image_version: "16.7.0"
+gitlab_runner_registration_token: "your_gitlab_runner_registration_token"
+gitlab_runner_description: "Hetzner Cloud Docker Runner"
+gitlab_runner_tags: "docker,swarm,production"
+gitlab_url: "https://gitlab.com"
+
+# Vault for secrets management
+vault_enabled: true
+vault_image_version: "1.15.2"
+vault_host: "vault.{{ domain_name }}" 

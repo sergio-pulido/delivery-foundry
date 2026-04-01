@@ -1,0 +1,192 @@
+############################################################
+# Single-app (Next.js) build and deploy to Docker Swarm
+# - Builds one Docker image with npm
+# - Pushes to GitLab Container Registry
+# - SSH to manager node and deploys with docker stack
+############################################################
+
+# Common setup for both stages
+.setup_docker: &setup_docker
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+# Common SSH setup (with light debug)
+.setup_ssh: &setup_ssh
+  - echo "--------------------------------"
+  - echo "DEBUG ZONE"
+  - echo "SSH key setup starting"
+  - echo "--------------------------------"
+  - apk add --no-cache openssh-client
+  - eval $(ssh-agent -s)
+  - |
+      if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
+        echo "SSH_PRIVATE_KEY is empty" >&2
+        exit 1
+      fi
+      if [ -f "$SSH_PRIVATE_KEY" ]; then
+        KEY_FILE="$SSH_PRIVATE_KEY"
+        echo "Using SSH key from file variable"
+      else
+        printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' > /tmp/ci_key
+        chmod 600 /tmp/ci_key
+        KEY_FILE="/tmp/ci_key"
+        echo "Using SSH key from inline value"
+      fi
+      # Try to show a safe fingerprint for debugging
+      if ssh-keygen -y -f "$KEY_FILE" >/tmp/ci_key.pub 2>/dev/null; then
+        ssh-keygen -lf /tmp/ci_key.pub || true
+        rm -f /tmp/ci_key.pub
+      else
+        echo "Could not generate fingerprint"
+      fi
+      ssh-add "$KEY_FILE"
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - echo "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+  - chmod 644 ~/.ssh/known_hosts
+
+build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - *setup_docker
+  script:
+    - echo "TAG=${CI_COMMIT_TAG}" > tag.env
+    - source tag.env
+    - |
+      docker build \
+        -t $CI_REGISTRY_IMAGE:${TAG} \
+        -f etc/docker/Dockerfile .
+    - docker push $CI_REGISTRY_IMAGE:${TAG}
+  only:
+    - tags
+    - /^.*-prod$/
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  variables:
+    # Adjust these defaults in GitLab CI/CD variables if needed
+    MANAGER_HOST: 159.69.108.149
+    USERNAME: alodailabs
+    TARGET_DIR: /home/alodailabs/mynewprojectname
+    PROJECT_DIR: mynewprojectname-web-ui
+    STACK_NAME: mynewprojectname
+    SERVICE_NAME: web
+  before_script:
+    - *setup_ssh
+  script:
+    - echo "TAG=${CI_COMMIT_TAG}" > tag.env
+    - source tag.env
+    # Update the image reference in docker-compose.yml to the freshly built image
+    - 'sed -i "s|image: .*|image: $CI_REGISTRY_IMAGE:${TAG}|g" ./etc/docker/docker-compose.yml'
+    - 'cat ./etc/docker/docker-compose.yml | grep -A 3 "image:"'
+
+    # Create a remote deployment script to execute on the manager node
+    - |
+      cat > /tmp/remote_deploy.sh << 'EOF'
+      #!/bin/sh
+      set -e
+
+      CI_REGISTRY_USER="$1"
+      CI_REGISTRY_PASSWORD="$2"
+      CI_REGISTRY_IMAGE="$3"
+      TAG="$4"
+      STACK_NAME="$5"
+      SERVICE_NAME="$6"
+      OPENAI_API_KEY_VALUE="$7"
+
+      echo "$CI_REGISTRY_PASSWORD" | docker login registry.gitlab.com -u "$CI_REGISTRY_USER" --password-stdin
+
+      # Ensure registry auth config exists as a Swarm config (for pulling on nodes)
+      CONFIG_NAME="gitlab-registry-auth"
+      if ! docker config ls --format '{{.Name}}' | grep -q "^${CONFIG_NAME}$"; then
+        mkdir -p /root/.docker || true
+        if [ ! -f /root/.docker/config.json ]; then
+          echo '{"auths":{}}' > /root/.docker/config.json
+        fi
+        cat /root/.docker/config.json | base64 | docker config create "$CONFIG_NAME" - || true
+      fi
+
+      # Write .env with secrets required by compose
+      cat > .env << EOV
+      OPENAI_API_KEY=${OPENAI_API_KEY_VALUE}
+      EOV
+
+      # Ensure variable substitution works even if env_file is ignored by Swarm
+      export OPENAI_API_KEY="$OPENAI_API_KEY_VALUE"
+
+      # Also bake the key directly into compose to be absolutely sure
+      sed -i "s|OPENAI_API_KEY=\\${OPENAI_API_KEY}|OPENAI_API_KEY=${OPENAI_API_KEY_VALUE}|g" docker-compose.yml
+
+      echo "OPENAI key length: $(echo -n "$OPENAI_API_KEY_VALUE" | wc -c)"
+      echo "Compose OPENAI lines:"
+      grep -n "OPENAI_API_KEY" docker-compose.yml || true
+
+      # Ensure overlay network used by compose exists (if referenced)
+      if grep -q "public-network" docker-compose.yml; then
+        if ! docker network ls --format '{{.Name}}' | grep -q '^public-network$'; then
+          docker network create --driver=overlay public-network
+        fi
+      fi
+
+      # Deploy the stack
+      docker stack deploy --with-registry-auth -c docker-compose.yml "$STACK_NAME"
+
+      # Ensure service has env set even if substitution was skipped
+      TARGET_SERVICE="${STACK_NAME}_${SERVICE_NAME}"
+      docker service update --env-add OPENAI_API_KEY="$OPENAI_API_KEY_VALUE" "$TARGET_SERVICE" || true
+
+      # Verify the target service is running
+      TARGET_SERVICE="${STACK_NAME}_${SERVICE_NAME}"
+      echo "Verifying service: $TARGET_SERVICE"
+      i=0
+      until [ $i -ge 15 ]; do
+        if docker service ls | grep -q "$TARGET_SERVICE"; then
+          REPLICAS=$(docker service ls --filter name=$TARGET_SERVICE --format '{{.Replicas}}')
+          RUNNING=$(echo $REPLICAS | cut -d'/' -f1)
+          TOTAL=$(echo $REPLICAS | cut -d'/' -f2)
+          if [ "$RUNNING" = "$TOTAL" ] && [ "$TOTAL" != "0" ]; then
+            echo "Deployment successful: $TARGET_SERVICE ($RUNNING/$TOTAL)"
+            exit 0
+          fi
+        fi
+        i=$((i+1))
+        echo "Waiting for deployment to complete... ($i/15)"
+        sleep 8
+      done
+      echo "Deployment verification failed for $TARGET_SERVICE" >&2
+      exit 1
+      EOF
+
+    - chmod +x /tmp/remote_deploy.sh
+
+    # Ensure target directory exists on manager node
+    - ssh -o StrictHostKeyChecking=no $USERNAME@$MANAGER_HOST "mkdir -p $TARGET_DIR/$PROJECT_DIR && chown $USERNAME:$USERNAME $TARGET_DIR/$PROJECT_DIR"
+    # Copy compose and remote script
+    - scp -o StrictHostKeyChecking=no ./etc/docker/docker-compose.yml $USERNAME@$MANAGER_HOST:$TARGET_DIR/$PROJECT_DIR/
+    - scp -o StrictHostKeyChecking=no /tmp/remote_deploy.sh $USERNAME@$MANAGER_HOST:$TARGET_DIR/$PROJECT_DIR/
+
+    # Execute remote deployment
+    - |
+      ssh -o StrictHostKeyChecking=no $USERNAME@$MANAGER_HOST "cd $TARGET_DIR/$PROJECT_DIR && \
+      chmod +x remote_deploy.sh && \
+      ./remote_deploy.sh \
+        '$CI_REGISTRY_USER' \
+        '$CI_REGISTRY_PASSWORD' \
+        '$CI_REGISTRY_IMAGE' \
+        '${TAG}' \
+        '$STACK_NAME' \
+        '$SERVICE_NAME' \
+        '$OPENAI_API_KEY' && \
+      rm remote_deploy.sh"
+  only:
+    - tags
+    - /^.*-prod$/
+  timeout: 5m
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure

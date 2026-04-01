@@ -1,0 +1,78 @@
+---
+- name: Check if Swarm is already initialized
+  shell: docker info | grep -w "Swarm" | grep -w "active"
+  register: swarm_status
+  changed_when: false
+  failed_when: false
+
+- name: Initialize Docker Swarm
+  command: docker swarm init --advertise-addr={{ ansible_default_ipv4.address }}
+  when: swarm_status.rc != 0
+
+- name: Get Swarm join token for workers
+  command: docker swarm join-token -q worker
+  register: swarm_worker_token
+  changed_when: false
+  when: swarm_status.rc != 0
+
+- name: Get Swarm join token for managers
+  command: docker swarm join-token -q manager
+  register: swarm_manager_token
+  changed_when: false
+  when: swarm_status.rc != 0
+
+- name: Create directory for Docker config
+  file:
+    path: /etc/docker/swarm
+    state: directory
+    mode: 0700
+
+- name: Save Swarm tokens to files for later use
+  copy:
+    content: "{{ item.content }}"
+    dest: "/etc/docker/swarm/{{ item.name }}"
+    mode: 0600
+  with_items:
+    - { content: "{{ swarm_worker_token.stdout }}", name: "worker-token" }
+    - { content: "{{ swarm_manager_token.stdout }}", name: "manager-token" }
+  when: swarm_status.rc != 0
+
+- name: Create networks for Docker Swarm services
+  docker_network:
+    name: "{{ item }}"
+    driver: overlay
+    attachable: yes
+  with_items:
+    - traefik-public
+    - monitoring
+    - backend
+
+- name: Create directory for Docker Swarm stack files
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: 0755
+  with_items:
+    - /root/docker-stacks
+    - /root/docker-stacks/traefik
+    - /root/docker-stacks/authentik
+    - /root/docker-stacks/sentry
+    - /root/docker-stacks/mail
+    - /root/docker-stacks/minio
+    - /root/docker-stacks/n8n
+    - /root/docker-stacks/monitoring
+    - /root/docker-stacks/portainer
+    - /root/docker-stacks/vault
+
+- name: Deploy Portainer for Docker Swarm management
+  template:
+    src: portainer-stack.yml.j2
+    dest: /root/docker-stacks/portainer/portainer-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: portainer_config
+
+- name: Deploy Portainer stack
+  command: docker stack deploy -c /root/docker-stacks/portainer/portainer-stack.yml portainer
+  when: portainer_config.changed 

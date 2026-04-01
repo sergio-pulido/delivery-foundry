@@ -1,0 +1,21 @@
+{
+  "name": "best-practices",
+  "private": true,
+  "version": "0.1.0",
+  "description": "High-profile web app monorepo focused on modern best practices, clean code, and SOLID.",
+  "packageManager": "pnpm@10.30.2",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.11"
+  }
+}

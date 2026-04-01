@@ -16,12 +16,14 @@ This repository converts architectural standards into executable artifacts:
 
 - `docs/templates/` — reusable templates, including workspace-shell templates and CI snippets
 - `docs/standards/` — canonical engineering, delivery, and agentic operating rules
+- `docs/standards/legacy/` — legacy source packs preserved for provenance and selective recanonization
 - `docs/recipes/` — short execution playbooks for common task classes
 - `scaffolds/` — official starter structures
+- `scaffolds/legacy/` — imported legacy starter references not yet normalized into the golden path
 - `.codex/` — agent-facing repo guidance
 - `policies/` — cross-cutting enforcement rules
 - `scripts/` — bootstrap helpers
-- `examples/` — example filled-out docs
+- `examples/` — example filled-out docs and reference imports
 
 ## Recommended adoption order
 
@@ -48,3 +50,4 @@ This repo now absorbs the canonical standards previously scattered across:
 - `standards/it-os/`
 - `standards/best-practices/`
 - reusable workspace templates formerly held only at the ad-hoc workspace root
+- selected legacy starter structures and reference examples from `workspace-os`

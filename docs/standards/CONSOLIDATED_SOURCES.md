@@ -46,3 +46,14 @@ This file records the main legacy inputs merged into `engineering-os-v1`.
 
 The repo-level starter folders under `templates/` are concrete starter projects, not yet normalized engineering-OS templates.
 They should either be converted into scaffold kits/blueprints later or kept as examples until then.
+
+## Imported as legacy/reference material from `workspace-os`
+
+- `standards/it-os/v1/*` → `docs/standards/legacy/it-os/v1/*`
+- residual `standards/it-os/v3/*` not yet folded into canon → `docs/standards/legacy/it-os/v3/*`
+- `standards/best-practices/*` → `examples/best-practices-reference/*`
+- `templates/starter-new-project/*` → `scaffolds/legacy/starter-new-project/*`
+- `templates/template-web-ui/*` (cleaned copy) → `scaffolds/legacy/web-app-universal-next/*`
+- `templates/starter-new-frontend-project/*` (cleaned copy) → `examples/consultpro-dashboard-sample/*`
+
+These imports are preserved for provenance, comparison, and later normalization. They are not automatically part of the golden path until rewritten or promoted explicitly.

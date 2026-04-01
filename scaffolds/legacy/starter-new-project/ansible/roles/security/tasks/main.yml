@@ -1,0 +1,135 @@
+---
+# UFW (Uncomplicated Firewall)
+- name: Install UFW
+  apt:
+    name: ufw
+    state: present
+
+- name: Configure UFW defaults
+  ufw:
+    direction: "{{ item.direction }}"
+    policy: "{{ item.policy }}"
+  with_items:
+    - { direction: 'incoming', policy: 'deny' }
+    - { direction: 'outgoing', policy: 'allow' }
+
+- name: Allow specific ports
+  ufw:
+    rule: allow
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+  with_items: "{{ ufw_allow_ports }}"
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+
+# Fail2Ban
+- name: Install Fail2Ban
+  apt:
+    name: fail2ban
+    state: present
+  when: fail2ban_enabled
+
+- name: Create Fail2Ban jail.local
+  template:
+    src: fail2ban-jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: 0644
+  when: fail2ban_enabled
+  register: fail2ban_config
+
+- name: Restart Fail2Ban
+  service:
+    name: fail2ban
+    state: restarted
+    enabled: yes
+  when: fail2ban_enabled and fail2ban_config.changed
+
+# CrowdSec
+- name: Add CrowdSec APT key
+  apt_key:
+    url: https://packagecloud.io/crowdsec/crowdsec/gpgkey
+    state: present
+  when: crowdsec_enabled
+
+- name: Add CrowdSec repository
+  apt_repository:
+    repo: "deb https://packagecloud.io/crowdsec/crowdsec/ubuntu/ $(lsb_release -cs) main"
+    state: present
+    filename: crowdsec
+  when: crowdsec_enabled
+
+- name: Install CrowdSec
+  apt:
+    name: crowdsec
+    state: present
+    update_cache: yes
+  when: crowdsec_enabled
+
+- name: Install CrowdSec Firewall Bouncer
+  apt:
+    name: crowdsec-firewall-bouncer-iptables
+    state: present
+  when: crowdsec_enabled
+
+- name: Enable and start CrowdSec
+  service:
+    name: crowdsec
+    state: started
+    enabled: yes
+  when: crowdsec_enabled
+
+- name: Enable and start CrowdSec Bouncer
+  service:
+    name: crowdsec-firewall-bouncer
+    state: started
+    enabled: yes
+  when: crowdsec_enabled
+
+# Additional security measures
+- name: Set up kernel parameters for improved security
+  sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: yes
+  with_items:
+    - { key: 'net.ipv4.conf.all.accept_redirects', value: '0' }
+    - { key: 'net.ipv4.conf.default.accept_redirects', value: '0' }
+    - { key: 'net.ipv4.conf.all.secure_redirects', value: '0' }
+    - { key: 'net.ipv4.conf.default.secure_redirects', value: '0' }
+    - { key: 'net.ipv4.conf.all.accept_source_route', value: '0' }
+    - { key: 'net.ipv4.conf.default.accept_source_route', value: '0' }
+    - { key: 'net.ipv4.conf.all.log_martians', value: '1' }
+    - { key: 'net.ipv4.conf.default.log_martians', value: '1' }
+    - { key: 'net.ipv4.icmp_echo_ignore_broadcasts', value: '1' }
+    - { key: 'net.ipv4.icmp_ignore_bogus_error_responses', value: '1' }
+    - { key: 'net.ipv4.tcp_syncookies', value: '1' }
+    - { key: 'net.ipv4.tcp_max_syn_backlog', value: '2048' }
+    - { key: 'net.ipv4.tcp_synack_retries', value: '2' }
+    - { key: 'net.ipv4.tcp_syn_retries', value: '5' }
+    - { key: 'kernel.randomize_va_space', value: '2' }
+
+- name: Set up daily unattended upgrades for security updates
+  apt:
+    name: unattended-upgrades
+    state: present
+
+- name: Configure unattended upgrades
+  template:
+    src: 50unattended-upgrades.j2
+    dest: /etc/apt/apt.conf.d/50unattended-upgrades
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Enable unattended upgrades
+  template:
+    src: 20auto-upgrades.j2
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: 0644 

@@ -1,0 +1,396 @@
+---
+alwaysApply: false
+---
+## 1. Global Rules (for all projects)
+
+### 1.1 Principles
+
+- **RSC-first:** Prefer Server Components. Use Client Components only for state/effects/gestures/animations.
+- **Security by default:** strict headers, CSP without unsafe-eval, validate inputs with Zod server-side.
+- **Performance:** minimal client JS, use `<Image>`, `next/font`, caching with revalidate and tags.
+- **Consistent DX:** same structure, scripts, linter/formatter, commit policy.
+- **A11y is mandatory:** jsx-a11y + visual checks.
+- **Scalable structure:** clear separation of `server/` (actions, services) and `components/` (RSC/Client). Feature folders when it makes sense.
+
+### 1.2 Tooling & Versions
+
+- **Node:** 22.x (add `.nvmrc` and "engines" in package.json).
+- **Package manager:** pnpm (default). Enable Corepack: `corepack enable`.
+- **TypeScript:** strict, `moduleResolution: bundler`.
+- **Lint/Format:** eslint (next + a11y + tailwind + security), prettier.
+- **Tests:** Vitest (unit/integration) + Playwright (e2e).
+- **Commits:** Conventional Commits. Semantic tags. Changesets if publishing packages.
+- **Observability:** Sentry optional (server + client boundaries).
+- **Analytics:** Plausible/Umami (deferred load, CSP-friendly).
+
+### 1.3 Project Structure
+
+```
+app/
+├── (marketing)/…            # optional route groups
+├── [lang]/…                 # i18n by prefix (if used)
+├── layout.tsx
+├── page.tsx
+├── error.tsx
+└── not-found.tsx
+components/
+├── ui/                      # design system (buttons, cards, forms)
+└── icons/
+lib/                         # pure utilities (RSC-friendly)
+server/                      # server actions, services, repositories
+hooks/                       # client-only hooks
+styles/                      # Tailwind / tokens
+public/
+i18n/                        # dictionaries + loader (if used)
+tests/                       # unit + e2e
+etc/docker/                  # Dockerfile, compose, scripts
+```
+
+### 1.4 Code Conventions
+
+- Absolute imports via `@/*`.
+- Use Metadata API per page; avoid `head.tsx` unless required.
+- **Data fetching:** prefer static with revalidate on RSC; use `cache: 'no-store'` for dynamic. Add tags if you will revalidate programmatically.
+- **Server Actions:** form handling without extra endpoints; validate with Zod server-side.
+- **State:** React local. Use zustand only for real cross-page client state.
+- **i18n:** JSON dictionaries + middleware for the locale prefix (if used).
+- **Tailwind:** theme tokens via CSS variables; avoid large inline styles.
+- **Errors:** implement `error.tsx` and `not-found.tsx`; centralize logging in `server/logging.ts`.
+
+### 1.5 Security
+
+- **Headers:** HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
+- **CSP:** minimal and strict. Expand connect-src/img-src only for approved third parties. Avoid unsafe-inline scripts; never unsafe-eval.
+- **Rate limiting:** for `/api/*` if publicly accessible.
+- **Secrets:** `.env` never committed. Do not leak secrets via `NEXT_PUBLIC_*`.
+
+### 1.6 Base Configuration (snippets)
+
+#### File: `next.config.ts`
+
+```typescript
+import type { NextConfig } from "next";
+
+const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none';`.replace(/\s{2,}/g, " ").trim();
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  experimental: { typedRoutes: true },
+  output: "standalone",
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: csp },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        { key: "Strict-Transport-Security", value: "max-age=15552000; includeSubDomains" }
+      ],
+    }
+  ],
+};
+
+export default nextConfig;
+```
+
+#### File: `env.ts`
+
+```typescript
+import { z } from "zod";
+
+const schema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]),
+  NEXT_PUBLIC_SITE_URL: z.string().url(),
+  ANALYTICS_ENABLED: z.enum(["true","false"]).default("false"),
+});
+
+export const env = schema.parse({
+  NODE_ENV: process.env.NODE_ENV,
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  ANALYTICS_ENABLED: process.env.ANALYTICS_ENABLED ?? "false",
+});
+```
+
+#### File: `middleware.ts` (optional i18n)
+
+```typescript
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+const locales = ["en","es"] as const;
+const defaultLocale = "en";
+const PUBLIC_FILE = /\.(.*)$/;
+
+export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (PUBLIC_FILE.test(pathname) || pathname.startsWith("/api")) return;
+
+  const hasLocale = locales.some(l => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (!hasLocale) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+    return NextResponse.redirect(url);
+  }
+}
+
+export const config = { matcher: ["/((?!_next|favicon.ico|robots.txt|sitemap.xml).*)"] };
+```
+
+#### File: `app/api/health/route.ts`
+
+```typescript
+import { NextResponse } from "next/server";
+export function GET() { return NextResponse.json({ ok: true }); }
+```
+
+#### File: `.env.example`
+
+```bash
+NODE_ENV=development
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ANALYTICS_ENABLED=false
+```
+
+#### File: `etc/docker/Dockerfile` (multi-stage, non-root)
+
+```dockerfile
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && pnpm i --frozen-lockfile
+
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN corepack enable && pnpm build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production PORT=80
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+USER node
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:80/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node","server.js"]
+```
+
+### 1.7 Standard Scripts (package.json)
+
+```json
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3000}",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "test": "vitest run",
+    "test:ui": "vitest",
+    "e2e": "playwright test"
+  },
+  "engines": { "node": ">=22.0.0" }
+}
+```
+
+### 1.8 Generic CI/CD (GitLab)
+
+**Stages:** prepare → quality → build → package → deploy  
+**Reproducible installs** (`pnpm i --frozen-lockfile`). Next build (standalone). Build/push Docker. Optional image scan (Trivy). Manual deploy step.
+
+#### `.gitlab-ci.yml` (base)
+
+```yaml
+stages: [prepare, quality, build, package, deploy]
+
+variables:
+  DOCKER_DRIVER: overlay2
+  REGISTRY: $CI_REGISTRY_IMAGE
+  TAG: $CI_COMMIT_SHORT_SHA
+  IMAGE: $REGISTRY:$TAG
+
+prepare:
+  stage: prepare
+  image: node:22-alpine
+  script:
+    - corepack enable
+    - pnpm -v
+    - pnpm i --frozen-lockfile
+  cache:
+    key: pnpm-cache
+    paths: [node_modules/]
+  artifacts:
+    paths: [node_modules/]
+
+quality:
+  stage: quality
+  image: node:22-alpine
+  script:
+    - pnpm typecheck
+    - pnpm lint
+    - pnpm test
+
+build:
+  stage: build
+  image: node:22-alpine
+  script:
+    - pnpm build
+  artifacts:
+    paths: [.next/]
+
+package:
+  stage: package
+  image: docker:27.1.1
+  services: [docker:27.1.1-dind]
+  script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - docker build -t "$IMAGE" -f etc/docker/Dockerfile .
+    - docker push "$IMAGE"
+
+deploy:
+  stage: deploy
+  when: manual
+  script:
+    - echo "SSH to server; pull $IMAGE; update service; Traefik routes configured there"
+```
+
+### 1.9 Accessibility & SEO
+
+- **A11y:** visible focus, semantic landmarks, proper alt text, associated labels.
+- **SEO:** use Metadata API per page; implement `app/sitemap.ts` and `app/robots.ts`; Open Graph per locale; title ≤ 60 chars, description ≤ 155 chars.
+
+### 1.10 Publication Checklist
+
+- `NEXT_PUBLIC_SITE_URL` set per environment.
+- sitemap/robots use the real host.
+- CSP violations = 0 (check browser console).
+- Lighthouse ≥ 95 (Performance/SEO/Best/A11y).
+- Healthcheck `/api/health` OK.
+- Dependencies audited (no high/critical).
+- Logs/monitoring connected (Sentry/Grafana/Loki if applicable).
+
+---
+
+## 2. Project Template — Mynewprojectname Web UI
+
+### 2.1 Goal & Stack
+
+- **Goal:** multilingual (en/es) marketing site, no auth, SEO/Speed-focused, behind Traefik.
+- **Stack:** Next.js 15 (App Router), React 19, TypeScript strict, Tailwind 4, framer-motion (only where needed), pnpm, Docker multi-stage (standalone).
+
+### 2.2 Structure & Routes
+
+- `app/[lang]/(marketing)/{home,about,pricing,blog}/page.tsx`
+- `app/[lang]/layout.tsx` with `generateMetadata`
+- `components/ui/*` → RSC if no interactivity
+- `components/anim/*` → Client (framer-motion)
+- `server/seo.ts` → helpers (OG, canonical per locale)
+- `app/api/health/route.ts` → 200 OK for health checks
+- `i18n/dictionaries/{en,es}.json` + `i18n/index.ts` (`getDictionary(locale)`)
+
+### 2.3 i18n
+
+- `defaultLocale = "en"`
+- `locales = ["en","es"]`
+- middleware redirects `/` → `/en` and ignores assets/API (use the global snippet).
+- Keep dictionaries flat and synchronized across locales.
+
+### 2.4 Security & Performance
+
+- Use the global CSP. If adding analytics, extend script-src and connect-src with required domains.
+- Strict headers via `next.config.ts`.
+- **Performance:** Next `<Image>`, fonts via `next/font/google` (Inter + Playfair Display) with `display: swap`.
+- Encapsulate animations under `components/anim/*` (client).
+
+### 2.5 SEO
+
+#### File: `app/sitemap.ts` (minimal example)
+
+```typescript
+import type { MetadataRoute } from "next";
+import { env } from "../env";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+  const paths = ["/en", "/es", "/en/about", "/es/about", "/en/pricing", "/es/pricing"];
+  const now = new Date().toISOString();
+  return paths.map((p) => ({
+    url: `${base}${p}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: p === "/en" || p === "/es" ? 1.0 : 0.8,
+  }));
+}
+```
+
+#### File: `app/robots.ts` (minimal example)
+
+```typescript
+import type { MetadataRoute } from "next";
+import { env } from "../env";
+
+export default function robots(): MetadataRoute.Robots {
+  const base = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${base}/sitemap.xml`,
+  };
+}
+```
+
+### 2.6 Docker & Deploy (Traefik)
+
+- Use the global Dockerfile (standalone, non-root, PORT=80).
+- Traefik labels in `docker-compose.yml` (router by host, entrypoint websecure, TLS).
+- Healthcheck uses `/api/health`.
+
+#### `docker-compose.yml` (fragment)
+
+```yaml
+version: "3.9"
+services:
+  web:
+    image: registry.gitlab.com/tribenture/mynewprojectname-web-ui:${TAG:-latest}
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.mynewprojectname.rule=Host(mynewprojectname.com)"
+        - "traefik.http.routers.mynewprojectname.entrypoints=websecure"
+        - "traefik.http.routers.mynewprojectname.tls=true"
+        - "traefik.http.services.mynewprojectname.loadbalancer.server.port=80"
+    networks: [public-net]
+networks:
+  public-net: { external: true }
+```
+
+### 2.7 CI/CD (GitLab)
+
+**Recommended variables:**
+- `CI_REGISTRY_USER`, `CI_REGISTRY_PASSWORD`
+- `REGISTRY=$CI_REGISTRY_IMAGE`
+- `TAG=$CI_COMMIT_SHORT_SHA`
+- `IMAGE="$REGISTRY:$TAG"`
+
+**Pipeline:** reuse the global `.gitlab-ci.yml`.  
+**Deploy:** manual job that SSHs to the server and runs a `docker service update --image $IMAGE ...`.
+
+### 2.8 Quick Checklist
+
+- `NEXT_PUBLIC_SITE_URL` set for prod/stage/dev.
+- sitemap/robots generate valid URLs.
+- CSP clean (no console errors).
+- Lighthouse ≥ 95 on home, about, pricing, blog.
+- `/api/health` OK after deploy.
+- en/es dictionaries in sync (no orphan keys).
+- Traefik routing with TLS and valid certs.
+
+---
+
+**Maintainers:** Sergio Pulido

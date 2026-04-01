@@ -1,0 +1,166 @@
+---
+# Traefik deployment
+- name: Deploy Traefik configuration
+  template:
+    src: traefik-stack.yml.j2
+    dest: /root/docker-stacks/traefik/traefik-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: traefik_config
+
+- name: Create acme.json for Traefik Let's Encrypt certificates
+  file:
+    path: /root/docker-stacks/traefik/acme.json
+    state: touch
+    mode: 0600
+    owner: root
+    group: root
+  
+- name: Deploy Traefik stack
+  command: docker stack deploy -c /root/docker-stacks/traefik/traefik-stack.yml traefik
+  when: traefik_config.changed
+  
+# Authentik deployment
+- name: Deploy Authentik configuration
+  template:
+    src: authentik-stack.yml.j2
+    dest: /root/docker-stacks/authentik/authentik-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: authentik_config
+
+- name: Deploy Authentik stack
+  command: docker stack deploy -c /root/docker-stacks/authentik/authentik-stack.yml authentik
+  when: authentik_config.changed
+
+# Sentry deployment
+- name: Deploy Sentry configuration
+  template:
+    src: sentry-stack.yml.j2
+    dest: /root/docker-stacks/sentry/sentry-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: sentry_config
+
+- name: Generate Sentry secret key
+  shell: docker run --rm sentry:{{ sentry_image_version }} config generate-secret-key
+  register: sentry_secret_key
+  when: sentry_config.changed
+
+- name: Update Sentry secret key in variables
+  set_fact:
+    sentry_secret_key: "{{ sentry_secret_key.stdout }}"
+  when: sentry_config.changed
+
+- name: Deploy Sentry stack
+  command: docker stack deploy -c /root/docker-stacks/sentry/sentry-stack.yml sentry
+  when: sentry_config.changed
+
+# Mailhog deployment
+- name: Deploy Mailhog configuration
+  template:
+    src: mailhog-stack.yml.j2
+    dest: /root/docker-stacks/mail/mailhog-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: mailhog_config
+
+- name: Deploy Mailhog stack
+  command: docker stack deploy -c /root/docker-stacks/mail/mailhog-stack.yml mail
+  when: mailhog_config.changed
+
+# MinIO deployment
+- name: Deploy MinIO configuration
+  template:
+    src: minio-stack.yml.j2
+    dest: /root/docker-stacks/minio/minio-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: minio_config
+
+- name: Deploy MinIO stack
+  command: docker stack deploy -c /root/docker-stacks/minio/minio-stack.yml minio
+  when: minio_config.changed
+
+# n8n deployment
+- name: Deploy n8n configuration
+  template:
+    src: n8n-stack.yml.j2
+    dest: /root/docker-stacks/n8n/n8n-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: n8n_config
+
+- name: Deploy n8n stack
+  command: docker stack deploy -c /root/docker-stacks/n8n/n8n-stack.yml n8n
+  when: n8n_config.changed
+
+# Monitoring stack deployment
+- name: Deploy Monitoring stack configuration
+  template:
+    src: monitoring-stack.yml.j2
+    dest: /root/docker-stacks/monitoring/monitoring-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: monitoring_config
+
+- name: Deploy Monitoring stack
+  command: docker stack deploy -c /root/docker-stacks/monitoring/monitoring-stack.yml monitoring
+  when: monitoring_config.changed
+
+# Vault deployment
+- name: Deploy Vault configuration
+  template:
+    src: vault-stack.yml.j2
+    dest: /root/docker-stacks/vault/vault-stack.yml
+    owner: root
+    group: root
+    mode: 0644
+  register: vault_config
+  when: vault_enabled
+
+- name: Deploy Vault stack
+  command: docker stack deploy -c /root/docker-stacks/vault/vault-stack.yml vault
+  when: vault_enabled and vault_config.changed
+
+# GitLab Runner deployment
+- name: Create directory for GitLab Runner configuration
+  file:
+    path: /etc/gitlab-runner
+    state: directory
+    mode: 0755
+  when: gitlab_runner_enabled
+
+- name: Deploy GitLab Runner configuration
+  template:
+    src: gitlab-runner-config.toml.j2
+    dest: /etc/gitlab-runner/config.toml
+    owner: root
+    group: root
+    mode: 0644
+  register: gitlab_runner_config
+  when: gitlab_runner_enabled
+
+- name: Pull GitLab Runner image
+  docker_image:
+    name: "gitlab/gitlab-runner:{{ gitlab_runner_image_version }}"
+    source: pull
+  when: gitlab_runner_enabled
+
+- name: Run GitLab Runner container
+  docker_container:
+    name: gitlab-runner
+    image: "gitlab/gitlab-runner:{{ gitlab_runner_image_version }}"
+    restart_policy: always
+    volumes:
+      - /etc/gitlab-runner:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+    state: started
+  when: gitlab_runner_enabled 

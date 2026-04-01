@@ -38,7 +38,10 @@ It consolidates material that previously lived across:
 ## Audits and provenance
 
 - `AGENT_DEVELOPMENT_OS_AUDIT.md`
+- `legacy/README.md`
 
 ## Provenance
 
 See `CONSOLIDATED_SOURCES.md` for the source-to-target consolidation map.
+
+Legacy source packs that are still useful for reference but are **not** the golden-path canonical docs live under `legacy/`.

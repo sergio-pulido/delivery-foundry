@@ -39,6 +39,12 @@ Updated: 2026-03-20
 | T-016 | TODO | Add/update scripts for demo generation and full kit validation | Contributors can run repeatable local validation in one command |
 | T-017 | TODO | Align docs with current real behavior (especially API vs frontend verification) | Documentation matches executable behavior with no contradictions |
 
+## P2 - Documentation And Adoption (completed)
+
+| ID | Status | Task | Done When |
+|---|---|---|---|
+| T-021 | DONE | Import remaining useful legacy standards and starter references from `workspace-os` | Legacy material lives under `docs/standards/legacy/`, `scaffolds/legacy/`, or `examples/` with provenance documented |
+
 ## P3 - Quality Expansion
 
 | ID | Status | Task | Done When |

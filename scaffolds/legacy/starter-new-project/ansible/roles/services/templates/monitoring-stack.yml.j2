@@ -1,0 +1,201 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus:{{ prometheus_image_version }}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.console.libraries=/etc/prometheus/console_libraries
+      - --web.console.templates=/etc/prometheus/consoles
+      - --web.enable-lifecycle
+    volumes:
+      - /root/docker-stacks/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - monitoring
+      - traefik-public
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.prometheus.rule=Host(`prometheus.{{ domain_name }}`)"
+        - "traefik.http.routers.prometheus.entrypoints=websecure"
+        - "traefik.http.routers.prometheus.tls.certresolver=letsencrypt"
+        - "traefik.http.services.prometheus.loadbalancer.server.port=9090"
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+  loki:
+    image: grafana/loki:{{ loki_image_version }}
+    volumes:
+      - loki_data:/loki
+    networks:
+      - monitoring
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+  grafana:
+    image: grafana/grafana:{{ grafana_image_version }}
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD={{ grafana_admin_password }}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel,grafana-worldmap-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - monitoring
+      - traefik-public
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.grafana.rule=Host(`{{ grafana_host }}`)"
+        - "traefik.http.routers.grafana.entrypoints=websecure"
+        - "traefik.http.routers.grafana.tls.certresolver=letsencrypt"
+        - "traefik.http.services.grafana.loadbalancer.server.port=3000"
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+  vector:
+    image: timberio/vector:{{ vector_image_version }}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /root/docker-stacks/monitoring/vector.toml:/etc/vector/vector.toml:ro
+    networks:
+      - monitoring
+    deploy:
+      mode: global
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  falco:
+    image: falcosecurity/falco:{{ falco_image_version }}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /dev:/dev:ro
+      - /proc:/host/proc:ro
+      - /boot:/host/boot:ro
+      - /lib/modules:/host/lib/modules:ro
+      - /usr:/host/usr:ro
+    cap_add:
+      - SYS_PTRACE
+      - SYS_ADMIN
+      - SYS_MODULE
+    networks:
+      - monitoring
+    deploy:
+      mode: global
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:{{ zabbix_image_version }}
+    environment:
+      - DB_SERVER_HOST=zabbix-db
+      - POSTGRES_USER=zabbix
+      - POSTGRES_PASSWORD={{ zabbix_postgresql_password }}
+      - POSTGRES_DB=zabbix
+    networks:
+      - monitoring
+      - internal
+    depends_on:
+      - zabbix-db
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:{{ zabbix_image_version }}
+    environment:
+      - ZBX_SERVER_HOST=zabbix-server
+      - DB_SERVER_HOST=zabbix-db
+      - POSTGRES_USER=zabbix
+      - POSTGRES_PASSWORD={{ zabbix_postgresql_password }}
+      - POSTGRES_DB=zabbix
+      - PHP_TZ={{ timezone }}
+    networks:
+      - monitoring
+      - internal
+      - traefik-public
+    depends_on:
+      - zabbix-db
+      - zabbix-server
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.zabbix.rule=Host(`{{ zabbix_host }}`)"
+        - "traefik.http.routers.zabbix.entrypoints=websecure"
+        - "traefik.http.routers.zabbix.tls.certresolver=letsencrypt"
+        - "traefik.http.services.zabbix.loadbalancer.server.port=8080"
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+  zabbix-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=zabbix
+      - POSTGRES_PASSWORD={{ zabbix_postgresql_password }}
+      - POSTGRES_DB=zabbix
+    volumes:
+      - zabbix_db:/var/lib/postgresql/data
+    networks:
+      - internal
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+volumes:
+  prometheus_data:
+  loki_data:
+  grafana_data:
+  zabbix_db:
+
+networks:
+  monitoring:
+    external: true
+  traefik-public:
+    external: true
+  internal:
+    driver: overlay 

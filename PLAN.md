@@ -51,6 +51,8 @@ Completed since the previous snapshot:
 - absorbed agent-execution standards from `tools/agent-development-os/` into `docs/standards/` and `docs/recipes/`
 - absorbed selected `standards/it-os/v3` material into canonical platform and agentic standards
 - added reusable templates for workspace shells, project state, decisions, and CI snippets
+- imported remaining useful legacy standards packs into `docs/standards/legacy/` for provenance and later recanonization
+- imported reusable/reference starter structures into `scaffolds/legacy/` and `examples/` from `workspace-os`
 
 ## 5. Execution Plan
 

@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  vault:
+    image: hashicorp/vault:{{ vault_image_version }}
+    cap_add:
+      - IPC_LOCK
+    environment:
+      - VAULT_ADDR=https://0.0.0.0:8200
+      - VAULT_API_ADDR=https://{{ vault_host }}
+    volumes:
+      - vault_data:/vault/data
+      - /root/docker-stacks/vault/config.hcl:/vault/config/config.hcl:ro
+    command: server -config=/vault/config/config.hcl
+    networks:
+      - traefik-public
+      - backend
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.vault.rule=Host(`{{ vault_host }}`)"
+        - "traefik.http.routers.vault.entrypoints=websecure"
+        - "traefik.http.routers.vault.tls.certresolver=letsencrypt"
+        - "traefik.http.services.vault.loadbalancer.server.port=8200"
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+volumes:
+  vault_data:
+
+networks:
+  traefik-public:
+    external: true
+  backend:
+    external: true 

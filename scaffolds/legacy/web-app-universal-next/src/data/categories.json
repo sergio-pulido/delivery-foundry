@@ -1,0 +1,64 @@
+{
+  "categories": {
+    "General": {
+      "icon": "QuestionMarkCircleIcon",
+      "color": "bg-blue-100 text-blue-800",
+      "bgColor": "bg-blue-50"
+    },
+    "Contact": {
+      "icon": "ChatBubbleLeftRightIcon",
+      "color": "bg-green-100 text-green-800",
+      "bgColor": "bg-green-50"
+    },
+    "Why Choose Us": {
+      "icon": "ShieldCheckIcon",
+      "color": "bg-emerald-100 text-emerald-800",
+      "bgColor": "bg-emerald-50"
+    },
+    "Process": {
+      "icon": "ClockIcon",
+      "color": "bg-yellow-100 text-yellow-800",
+      "bgColor": "bg-yellow-50"
+    },
+    "Expertise": {
+      "icon": "AcademicCapIcon",
+      "color": "bg-cyan-100 text-cyan-800",
+      "bgColor": "bg-cyan-50"
+    },
+    "Quality": {
+      "icon": "StarIcon",
+      "color": "bg-orange-100 text-orange-800",
+      "bgColor": "bg-orange-50"
+    },
+    "Support": {
+      "icon": "ChatBubbleLeftRightIcon",
+      "color": "bg-red-100 text-red-800",
+      "bgColor": "bg-red-50"
+    },
+    "Communication": {
+      "icon": "UserGroupIcon",
+      "color": "bg-violet-100 text-violet-800",
+      "bgColor": "bg-violet-50"
+    },
+    "Resources": {
+      "icon": "DocumentTextIcon",
+      "color": "bg-teal-100 text-teal-800",
+      "bgColor": "bg-teal-50"
+    },
+    "Pricing": {
+      "icon": "StarIcon",
+      "color": "bg-amber-100 text-amber-800",
+      "bgColor": "bg-amber-50"
+    },
+    "Privacy": {
+      "icon": "ExclamationTriangleIcon",
+      "color": "bg-rose-100 text-rose-800",
+      "bgColor": "bg-rose-50"
+    },
+    "Satisfaction": {
+      "icon": "UserIcon",
+      "color": "bg-slate-100 text-slate-800",
+      "bgColor": "bg-slate-50"
+    }
+  }
+}

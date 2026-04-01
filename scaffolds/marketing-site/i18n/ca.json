@@ -1,0 +1,486 @@
+{
+  "about": {
+    "hero": {
+      "badge": "Benvingut",
+      "title": "Sobre Nosaltres",
+      "subtitle": "Som apassionats per crear experiències significatives i lliurar valor a través de dedicació, creativitat i compromís amb l'excel·lència en tot el que fem.",
+      "values": {
+        "quality": "Qualitat",
+        "transparency": "Transparència",
+        "reliability": "Confiabilitat",
+        "innovation": "Innovació"
+      },
+      "stats": {
+        "projects": "100+",
+        "projectsLabel": "Projectes Completats",
+        "experience": "10+",
+        "experienceLabel": "Anys d'Experiència",
+        "satisfaction": "100%",
+        "satisfactionLabel": "Taxa de Satisfacció"
+      },
+      "status": {
+        "active": "Actiu",
+        "trusted": "Confiat"
+      },
+      "cta": {
+        "primary": "Coneix Més",
+        "secondary": "Contacta'ns"
+      }
+    },
+    "mission": {
+      "title": "La Nostra Missió",
+      "description": "Ens dediquem a crear connexions significatives i lliurar valor a través de la nostra passió, experiència i compromís de fer un impacte positiu. El nostre equip treballa junts per donar vida a les idees i assolir resultats significatius."
+    },
+    "values": {
+      "quality": {
+        "title": "Qualitat Primer",
+        "description": "Mantenim els més alts estàndards en tot el que fem, assegurant resultats excepcionals."
+      },
+      "transparency": {
+        "title": "Transparència",
+        "description": "Comunicació clara i retroalimentació honesta durant tota la nostra col·laboració."
+      },
+      "reliability": {
+        "title": "Confiabilitat",
+        "description": "Lliurament consistent i suport confiable en el qual pots comptar."
+      },
+      "innovation": {
+        "title": "Innovació",
+        "description": "Solucions creatives i enfocaments visionaris per als reptes."
+      }
+    },
+    "offerings": {
+      "title": "El Que Fem",
+      "subtitle": "Descobreix el nostre enfocament i com podem ajudar a donar vida a la teva visió",
+      "consultation": {
+        "title": "Descobriment",
+        "description": "Entendre les teves necessitats i explorar possibilitats per crear la solució perfecta.",
+        "features": {
+          "strategy": "Entendre la teva visió i objectius",
+          "planning": "Explorar possibilitats i opcions",
+          "analysis": "Identificar oportunitats i solucions"
+        }
+      },
+      "implementation": {
+        "title": "Creació",
+        "description": "Donar vida a les idees amb atenció al detall i enfocament en la qualitat.",
+        "features": {
+          "delivery": "Portar la teva visió a la realitat",
+          "management": "Guiar el procés de principi a fi",
+          "quality": "Assegurar excel·lència en cada detall"
+        }
+      },
+      "support": {
+        "title": "Suport",
+        "description": "Assistència contínua i cura per assegurar que tot continuï funcionant perfectament.",
+        "features": {
+          "ongoing": "Suport i assistència contínua",
+          "maintenance": "Mantenir tot funcionant sense problemes",
+          "training": "Compartir coneixements i experiència"
+        }
+      },
+      "training": {
+        "title": "Creixement",
+        "description": "Ajudar-te a tu i al teu equip a desenvolupar habilitats i coneixements per a l'èxit continu.",
+        "features": {
+          "knowledge": "Compartir experiència i insights",
+          "skills": "Desenvolupar noves capacitats",
+          "certification": "Construir confiança i competència"
+        }
+      }
+    },
+    "process": {
+      "title": "El Nostre Enfocament",
+      "subtitle": "Un procés simple i clar que dona vida a les teves idees",
+      "discovery": {
+        "title": "Descobriment",
+        "description": "Conèixer-nos i entendre el que vols assolir.",
+        "duration": "1-2 sessions"
+      },
+      "planning": {
+        "title": "Planificació",
+        "description": "Crear un roadmap clar i establir expectatives per al que aconseguirem junts.",
+        "duration": "1-2 setmanes"
+      },
+      "implementation": {
+        "title": "Creació",
+        "description": "Donar vida a la teva visió amb actualitzacions regulars i atenció a la qualitat.",
+        "duration": "2-8 setmanes"
+      },
+      "delivery": {
+        "title": "Llançament",
+        "description": "Lliurar el teu projecte completat amb tot el que necessites per tenir èxit.",
+        "duration": "1 setmana"
+      },
+      "support": {
+        "title": "Suport",
+        "description": "Cura contínua i assistència per assegurar que tot funcioni perfectament.",
+        "duration": "Continu"
+      }
+    },
+    "expertise": {
+      "title": "En Què Som Bons",
+      "subtitle": "Àrees on sobresortim i podem fer una diferència real",
+      "strategy": {
+        "title": "Planificació",
+        "areas": {
+          "planning": "Entendre objectius i crear plans",
+          "analysis": "Trobar les millors formes d'assolir resultats",
+          "optimization": "Fer que les coses funcionin millor i més eficientment"
+        }
+      },
+      "operations": {
+        "title": "Execució",
+        "areas": {
+          "efficiency": "Fer les coses bé i a temps",
+          "processes": "Crear fluxos de treball suaus i efectius",
+          "quality": "Assegurar que tot compleixi amb alts estàndards"
+        }
+      },
+      "technology": {
+        "title": "Tecnologia",
+        "areas": {
+          "solutions": "Usar tecnologia per resoldre problemes",
+          "integration": "Fer que diferents sistemes treballin junts",
+          "support": "Mantenir tot funcionant sense problemes"
+        }
+      },
+      "creative": {
+        "title": "Creativitat",
+        "areas": {
+          "design": "Crear dissenys bonics i funcionals",
+          "innovation": "Generar noves i millors idees",
+          "expression": "Explicar històries i compartir missatges efectivament"
+        }
+      }
+    },
+    "successStories": {
+      "title": "Històries d'Èxit",
+      "subtitle": "Resultats reals de projectes reals",
+      "badge": "Història d'Èxit",
+      "improvement": {
+        "title": "Fent les Coses Millor",
+        "description": "Vam ajudar a millorar processos i fer que tot funcionés més suavement.",
+        "metrics": {
+          "efficiency": "35% millora en eficiència",
+          "cost": "25% reducció de costos"
+        }
+      },
+      "growth": {
+        "title": "Creixement i Desenvolupament",
+        "description": "Vam donar suport al creixement i desenvolupament amb orientació i implementació.",
+        "metrics": {
+          "performance": "40% augment en rendiment",
+          "satisfaction": "95% taxa de satisfacció"
+        }
+      },
+      "transformation": {
+        "title": "Transformació",
+        "description": "Transformació completa que va donar vida a noves possibilitats.",
+        "metrics": {
+          "results": "50% lliurament més ràpid",
+          "success": "100% taxa d'èxit"
+        }
+      }
+    },
+    "collaboration": {
+      "title": "Com Treballem Junts",
+      "subtitle": "Formes flexibles de col·laborar que funcionen per a tu",
+      "project": {
+        "title": "Treball per Projecte",
+        "description": "Treballar en projectes específics amb objectius i cronogrames clars"
+      },
+      "ongoing": {
+        "title": "Suport Continu",
+        "description": "Suport i assistència continus segons ho necessitis"
+      },
+      "partnership": {
+        "title": "Associació",
+        "description": "Col·laboració a llarg termini per a èxit i creixement continus"
+      }
+    },
+    "cta": {
+      "title": "Preparat per començar?",
+      "description": "Parlem sobre com podem ajudar a donar vida a les teves idees",
+      "primary": "Començar",
+      "secondary": "Coneix Més"
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Consulta Professional",
+      "title": "Iniciem una Conversa",
+      "description": "Preparat per discutir les teves necessitats i explorar com podem ajudar-te a assolir els teus objectius? El nostre equip està aquí per escoltar i proporcionar solucions.",
+      "primaryCTA": "Començar",
+      "emailCTA": "Enviar Email",
+      "chatMessage1": "Hola! M'agradaria discutir les meves necessitats...",
+      "chatMessage2": "Genial! Explorem com podem ajudar-te.",
+      "chatMessage3": "Perfecte! Quan podem començar?"
+    },
+    "title": "Posa't en Contacte",
+    "subtitle": "Preparat per iniciar el teu proper projecte? Parlem.",
+    "form": {
+      "title": "Posa't en Contacte",
+      "subtitle": "Explica'ns sobre les teves necessitats i et respondrem en 24 hores.",
+      "fullName": "Nom Complet",
+      "emailAddress": "Adreça d'Email",
+      "company": "Empresa",
+      "subject": "Assumpte",
+      "message": "Missatge",
+      "serviceType": "Tipus de Servei",
+      "enterFullName": "Introdueix el teu nom complet",
+      "enterEmail": "Introdueix la teva adreça d'email",
+      "enterCompany": "Introdueix el nom de la teva empresa",
+      "selectSubject": "Selecciona un assumpte",
+      "selectServiceType": "Selecciona tipus de servei",
+      "tellUsHow": "Explica'ns sobre les teves necessitats, requisits, timeline i qualsevol desafiament específic que estiguis enfrontant...",
+      "characters": "caràcters",
+      "sendMessage": "Enviar Missatge",
+      "sendingMessage": "Enviant Missatge...",
+      "subjects": {
+        "general": "Consulta General",
+        "consultation": "Consulta",
+        "service": "Sol·licitud de Servei",
+        "support": "Suport",
+        "partnership": "Col·laboració",
+        "other": "Altre"
+      },
+      "serviceTypes": {
+        "newProject": "Projecte Nou",
+        "existingService": "Millora de Servei Existent",
+        "upgrade": "Actualització de Servei",
+        "maintenance": "Manteniment Continu",
+        "training": "Formació"
+      },
+      "validation": {
+        "nameRequired": "El nom complet és requerit",
+        "emailRequired": "L'adreça d'email és requerida",
+        "emailInvalid": "Si us plau introdueix una adreça d'email vàlida",
+        "companyRequired": "El nom de l'empresa és requerit",
+        "subjectRequired": "Si us plau selecciona un assumpte",
+        "messageRequired": "El missatge és requerit",
+        "messageTooShort": "El missatge ha de tenir almenys 20 caràcters"
+      }
+    },
+    "success": {
+      "title": "Missatge Enviat amb Èxit!",
+      "description": "Gràcies per contactar-nos. Revisarem el teu missatge i et respondrem en 24 hores.",
+      "sendAnother": "Enviar Un Altre Missatge"
+    },
+    "contactInfo": {
+      "title": "Informació de Contacte",
+      "email": {
+        "title": "Suport per Email",
+        "description": "Per a consultes generals i discussions de serveis",
+        "value": "hello@yourcompany.com"
+      },
+      "phone": {
+        "title": "Suport Telefònic",
+        "description": "Per a assumptes urgents i consultes",
+        "value": "+1 (555) 123-4567"
+      },
+      "location": {
+        "title": "Seu",
+        "description": "Remot primer amb disponibilitat presencial",
+        "value": "Remot i Presencial"
+      },
+      "hours": {
+        "title": "Horari de Suport",
+        "description": "Disponible per a consultes i suport",
+        "value": "Dll-Dv, 9AM-6PM EST"
+      }
+    },
+    "quickLinks": {
+      "title": "Enllaços Ràpids",
+      "faq": {
+        "title": "FAQ",
+        "description": "Troba respostes a preguntes comunes"
+      },
+      "privacy": {
+        "title": "Política de Privadesa",
+        "description": "Coneix les nostres pràctiques de dades"
+      },
+      "about": {
+        "title": "Sobre Nosaltres",
+        "description": "Coneix més sobre el nostre equip"
+      }
+    },
+    "services": {
+      "title": "Els Nostres Serveis",
+      "consultation": {
+        "title": "Consulta",
+        "description": "Assessorament expert i planificació estratègica"
+      },
+      "implementation": {
+        "title": "Implementació",
+        "description": "Lliurament professional de serveis"
+      },
+      "support": {
+        "title": "Suport",
+        "description": "Assistència contínua i manteniment"
+      },
+      "training": {
+        "title": "Formació",
+        "description": "Transferència de coneixement i educació"
+      }
+    },
+    "trust": {
+      "title": "Per Què Confiar en Nosaltres",
+      "verifiedProjects": "50+ Clients Atesos",
+      "transparentReporting": "Comunicació Transparent",
+      "customerSupport": "Suport 24/7 Disponible"
+    },
+    "response": {
+      "title": "Per Què Triar-nos",
+      "quick": {
+        "title": "Resposta Ràpida",
+        "description": "Normalment responem en 24 hores"
+      },
+      "secure": {
+        "title": "Comunicació Segura",
+        "description": "La teva informació està protegida i és confidencial"
+      },
+      "helpful": {
+        "title": "Suport Útil",
+        "description": "Orientació experta i solucions personalitzades"
+      }
+    }
+  },
+  "faqs": {
+    "hero": {
+      "badge": "Troba Respostes",
+      "title": "Preguntes Freqüents",
+      "description": "Obtén respostes ràpides a preguntes comunes sobre les nostres ofertes, processos i com podem ajudar-te. Tot el que necessites saber en un lloc.",
+      "searchPlaceholder": "Cercar respostes...",
+      "searchButton": "Cercar",
+      "stats": {
+        "categories": "12 Categories",
+        "expertAnswers": "Respostes Expertes",
+        "updatedRegularly": "Actualitzat Regularment"
+      },
+      "helpText": "No trobes el que busques?",
+      "contactUs": "Contacta'ns →",
+      "preview": {
+        "general": "De què es tracta això?",
+        "generalDesc": "Coneix la nostra missió i el que oferim...",
+        "process": "Com funciona això?",
+        "processDesc": "Entén el nostre enfocament i metodologia...",
+        "support": "Com pots ajudar-me?",
+        "supportDesc": "Obtén assistència i suport continu..."
+      },
+      "categories": {
+        "general": "General",
+        "process": "Procés",
+        "support": "Suport",
+        "quality": "Qualitat"
+      }
+    },
+    "categories": {
+      "all": "Totes les Preguntes",
+      "general": "General",
+      "services": "Serveis",
+      "whyChooseUs": "Per Què Triar-nos",
+      "process": "Procés",
+      "technology": "Tecnologia",
+      "support": "Suport",
+      "quality": "Qualitat",
+      "engagement": "Compromís",
+      "training": "Formació",
+      "consultation": "Consulta",
+      "implementation": "Implementació"
+    },
+    "content": {
+      "noResults": "No s'han trobat preguntes freqüents",
+      "noResultsDescription": "Intenta ajustar la teva cerca o criteris de filtre.",
+      "wasHelpful": "T'ha estat útil?",
+      "yes": "Sí",
+      "no": "No",
+      "views": "vistes",
+      "helpful": "útil",
+      "notHelpful": "no útil"
+    },
+    "cta": {
+      "title": "Preparat per treballar amb nosaltres?",
+      "description": "Parlem sobre com podem ajudar-te a assolir els teus objectius i proporcionar les solucions que necessites.",
+      "contactUs": "Contacta'ns",
+      "viewServices": "Veure Serveis"
+    },
+    "browseByCategory": "Explorar per Categoria"
+  },
+  "blog": {
+    "title": "Insights i Actualitzacions",
+    "subtitle": "Insights tècnics, coneixement del sector i actualitzacions de l'empresa",
+    "readMore": "Llegir Més",
+    "publishedOn": "Publicat el",
+    "author": "Per",
+    "categories": "Categories",
+    "tags": "Etiquetes",
+    "relatedPosts": "Posts Relacionats",
+    "hero": {
+      "badge": "Últims Insights",
+      "title": {
+        "prefix": "El Nostre",
+        "highlight": "Blog"
+      },
+      "description": "Descobreix insights, coneixement del sector i actualitzacions de l'empresa. Manting-te informat sobre les últimes tendències, millors pràctiques i informació valuosa per ajudar-te a tenir èxit.",
+      "exploreButton": "Explorar Articles",
+      "featuredButton": "Posts Destacats",
+      "stats": {
+        "articles": {
+          "value": "150+",
+          "label": "Articles"
+        },
+        "categories": {
+          "value": "12",
+          "label": "Categories"
+        },
+        "authors": {
+          "value": "25+",
+          "label": "Experts"
+        }
+      },
+      "featuredArticle": {
+        "title": "Últimes Tendències i Insights del Sector",
+        "excerpt": "Descobreix les tendències més importants que estan donant forma al nostre sector avui"
+      },
+      "recentArticle1": {
+        "title": "Guia de Millors Pràctiques"
+      },
+      "recentArticle2": {
+        "title": "Històries d'Èxit"
+      },
+      "latestUpdate": {
+        "title": "Última Actualització",
+        "description": "Nou article publicat aquesta setmana"
+      }
+    },
+    "results": {
+      "title": "Resultats de Cerca",
+      "article": "article",
+      "articles": "articles",
+      "found": "trobats",
+      "for": "per",
+      "in": "en",
+      "featured": "només destacats"
+    },
+    "latest": {
+      "title": "Últims Posts"
+    },
+    "filters": {
+      "show": "Mostrar Filtres",
+      "hide": "Amagar Filtres"
+    },
+    "pagination": {
+      "page": "Pàgina",
+      "of": "de",
+      "previous": "Anterior",
+      "next": "Següent"
+    },
+    "noResults": {
+      "title": "No s'han trobat posts",
+      "search": "No hi ha posts que coincideixin amb la teva cerca de \"{search}\". Prova amb diferents paraules clau o navega per tots els posts.",
+      "general": "No hi ha posts disponibles actualment. Si us plau, torna a revisar aviat.",
+      "viewAll": "Veure Tots els Posts"
+    }
+  }
+}

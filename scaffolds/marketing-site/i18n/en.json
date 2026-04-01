@@ -1,0 +1,772 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "close": "Close",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "contactUs": "Contact Us",
+    "viewAll": "View All",
+    "readMore": "Read More",
+    "backToTop": "Back to Top"
+  },
+  "navbar": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "technologies": "Technologies",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "title": "Engineering with soul",
+    "subtitle": "Critical platforms, solid APIs, secure cloud infrastructure",
+    "description": "We build reliable, measurable, and secure systems with a senior, hands-on approach. Automation by default, security by design, observability from day one.",
+    "ctaPrimary": "Start Your Project",
+    "ctaSecondary": "View Our Work",
+    "stats": {
+      "projects": "50+",
+      "projectsLabel": "Projects Delivered",
+      "uptime": "99.9%",
+      "uptimeLabel": "System Uptime",
+      "security": "100%",
+      "securityLabel": "Security Audits Passed"
+    }
+  },
+  "tech": {
+    "hero": {
+      "badge": "Cutting-Edge Technology",
+      "title": {
+        "prefix": "Our Technology",
+        "highlight": "Stack"
+      },
+      "description": "Discover the powerful technologies and tools we use to build innovative solutions. From frontend frameworks to infrastructure automation, we leverage the best tools for optimal results.",
+      "cta": {
+        "primary": "Explore Technologies",
+        "secondary": "Discuss Tech Stack"
+      }
+    },
+    "page": {
+      "title": "Our Technology Stack",
+      "description": "Explore the comprehensive collection of technologies and tools we use to build innovative solutions. From frontend frameworks to infrastructure automation, discover our expertise across the entire tech stack.",
+      "searchPlaceholder": "Search technologies...",
+      "categories": "Categories",
+      "languages": "Languages",
+      "clearFilters": "Clear all filters",
+      "resultsCount": "Showing {count} of {total} technologies",
+      "noResults": "No technologies found matching your criteria",
+      "clearAndTryAgain": "Clear filters and try again"
+    }
+  },
+  "services": {
+    "title": "What We Do",
+    "subtitle": "Comprehensive IT solutions for modern businesses",
+    "hero": {
+      "badge": "Comprehensive Solutions",
+      "title": {
+        "prefix": "Expert IT",
+        "highlight": "Services"
+      },
+      "description": "From systems development to cloud infrastructure, security audits to UX/UI design - we deliver comprehensive IT solutions that drive your business forward.",
+      "stats": {
+        "projects": {
+          "value": "100+",
+          "label": "Projects Delivered"
+        },
+        "experience": {
+          "value": "10+",
+          "label": "Years Experience"
+        },
+        "satisfaction": {
+          "value": "100%",
+          "label": "Client Satisfaction"
+        }
+      }
+    },
+    "systems": {
+      "title": "Systems",
+      "description": "Architecture & development of web apps, SaaS platforms, and APIs",
+      "features": [
+        "Bun/Nest/Node + Postgres/Drizzle",
+        "Payment & notification integrations",
+        "Migrations & refactors with reliability focus"
+      ]
+    },
+    "cloud": {
+      "title": "Cloud",
+      "description": "Infrastructure as Code, container orchestration, and CI/CD pipelines",
+      "features": [
+        "Terraform/Ansible & Docker Swarm/K8s",
+        "GitLab CI/CD & multi-tenant environments",
+        "Cost optimization & disaster recovery"
+      ]
+    },
+    "security": {
+      "title": "Security",
+      "description": "Comprehensive security reviews, hardening, and compliance",
+      "features": [
+        "Architecture & code security reviews",
+        "Container security testing (Trivy, Falco)",
+        "WAF/Rate-limiting & security policies"
+      ]
+    },
+    "studio": {
+      "title": "Studio",
+      "description": "Pragmatic UX/UI design and performance optimization",
+      "features": [
+        "Functional UX/UI design",
+        "Rapid prototyping",
+        "Performance & accessibility audits"
+      ]
+    }
+  },
+  "whyChooseUs": {
+    "title": "Why Mynewprojectname",
+    "subtitle": "Senior expertise, hands-on delivery, proven results",
+    "reasons": [
+      {
+        "title": "Senior, Hands-on",
+        "description": "Less talk, more delivery. We get things done efficiently and effectively."
+      },
+      {
+        "title": "Automation by Default",
+        "description": "Pipelines, IaC, and comprehensive testing from day one."
+      },
+      {
+        "title": "Security by Design",
+        "description": "Essential controls and best practices built into every solution."
+      },
+      {
+        "title": "Observability First",
+        "description": "Metrics, logs, and alerts to keep your systems healthy."
+      },
+      {
+        "title": "No Vendor Lock-in",
+        "description": "Standard, portable solutions that grow with your business."
+      }
+    ]
+  },
+  "process": {
+    "title": "Our Process",
+    "subtitle": "Clear, predictable, and results-driven",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery",
+        "description": "1-2 sessions to understand your goals, constraints, and success metrics."
+      },
+      {
+        "number": "02",
+        "title": "Audit & Plan",
+        "description": "Risk assessment, target architecture, and actionable implementation roadmap."
+      },
+      {
+        "number": "03",
+        "title": "Implementation",
+        "description": "Short sprints with regular demos and reviewable pull requests."
+      },
+      {
+        "number": "04",
+        "title": "Observability",
+        "description": "Comprehensive dashboards, alerts, and operational runbooks."
+      },
+      {
+        "number": "05",
+        "title": "Handover",
+        "description": "Complete documentation, training, and continuous improvement plan."
+      }
+    ]
+  },
+  "techStack": {
+    "title": "Reference Stack",
+    "subtitle": "Modern, reliable, and battle-tested technologies",
+    "frontend": {
+      "title": "Frontend",
+      "technologies": ["Next.js + TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"]
+    },
+    "backend": {
+      "title": "Backend",
+      "technologies": ["Bun/Hono", "NestJS", "Node.js", "PostgreSQL + Drizzle", "Redis", "RabbitMQ"]
+    },
+    "infrastructure": {
+      "title": "Infrastructure",
+      "technologies": ["Docker Swarm/K8s", "Traefik", "Terraform", "Ansible", "Hetzner/AWS"]
+    },
+    "monitoring": {
+      "title": "Monitoring & Logs",
+      "technologies": ["Prometheus", "Grafana", "Loki", "Alertmanager", "Sentry"]
+    },
+    "security": {
+      "title": "Security",
+      "technologies": ["Fail2Ban", "CrowdSec", "ModSecurity WAF", "Trivy", "Falco", "2FA"]
+    }
+  },
+  "caseStudies": {
+    "title": "Case Studies",
+    "subtitle": "Real results from real projects",
+    "b2bSaaS": {
+      "title": "B2B SaaS Platform",
+      "description": "Swarm migration with GitLab CI/CD",
+      "results": ["7-minute deploys", "35% error reduction", "Improved scalability"]
+    },
+    "ecommerce": {
+      "title": "E-commerce Platform",
+      "description": "Full observability implementation",
+      "results": ["48% MTTR reduction", "22% cloud cost savings", "Enhanced monitoring"]
+    },
+    "fintech": {
+      "title": "Fintech Startup",
+      "description": "Security hardening & compliance",
+      "results": ["Reduced attack surface", "Baseline compliance", "WAF implementation"]
+    }
+  },
+  "engagement": {
+    "title": "Engagement Models",
+    "subtitle": "Flexible solutions for your needs",
+    "projectDelivery": {
+      "title": "Project Delivery",
+      "description": "Fixed scope and price for well-defined projects",
+      "features": ["Clear deliverables", "Fixed timeline", "Predictable costs"]
+    },
+    "retainer": {
+      "title": "Monthly Retainer",
+      "description": "Ongoing SRE/DevOps and feature development support",
+      "features": ["Dedicated team", "Flexible scope", "Continuous improvement"]
+    },
+    "securityReview": {
+      "title": "Security Review",
+      "description": "Comprehensive audit and hardening recommendations",
+      "features": ["Architecture review", "Code analysis", "Hardening plan"]
+    }
+  },
+  "cta": {
+    "title": "Ready for reliable, measurable and secure systems?",
+    "subtitle": "Let's build something amazing together",
+    "primary": "Start Your Project",
+    "secondary": "Schedule a Call",
+    "email": "hello@mynewprojectname.com"
+  },
+  "footer": {
+    "description": "Engineering with soul. Critical platforms, solid APIs, secure cloud infrastructure.",
+    "services": "Services",
+    "projects": "Projects",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "faqs": "FAQs",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "cookies": "Cookies Policy",
+    "copyright": "© 2024 Mynewprojectname. All rights reserved."
+  },
+  "blog": {
+    "title": "Insights & Updates",
+    "subtitle": "Technical insights, industry knowledge, and company updates",
+    "readMore": "Read More",
+    "publishedOn": "Published on",
+    "author": "By",
+    "categories": "Categories",
+    "tags": "Tags",
+    "relatedPosts": "Related Posts",
+    "hero": {
+      "badge": "Latest Insights",
+      "title": {
+        "prefix": "Our",
+        "highlight": "Blog"
+      },
+      "description": "Discover insights, industry knowledge, and company updates. Stay informed about the latest trends, best practices, and valuable information to help you succeed.",
+      "exploreButton": "Explore Articles",
+      "featuredButton": "Featured Posts",
+      "stats": {
+        "articles": {
+          "value": "150+",
+          "label": "Articles"
+        },
+        "categories": {
+          "value": "12",
+          "label": "Categories"
+        },
+        "authors": {
+          "value": "25+",
+          "label": "Experts"
+        }
+      },
+      "featuredArticle": {
+        "title": "Latest Industry Trends and Insights",
+        "excerpt": "Discover the most important trends shaping our industry today"
+      },
+      "recentArticle1": {
+        "title": "Best Practices Guide"
+      },
+      "recentArticle2": {
+        "title": "Success Stories"
+      },
+      "latestUpdate": {
+        "title": "Latest Update",
+        "description": "New article published this week"
+      }
+    },
+    "results": {
+      "title": "Search Results",
+      "article": "article",
+      "articles": "articles",
+      "found": "found",
+      "for": "for",
+      "in": "in",
+      "featured": "featured only"
+    },
+    "latest": {
+      "title": "Latest Posts"
+    },
+    "filters": {
+      "show": "Show Filters",
+      "hide": "Hide Filters"
+    },
+    "pagination": {
+      "page": "Page",
+      "of": "of",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "noResults": {
+      "title": "No posts found",
+      "search": "No posts match your search for \"{search}\". Try different keywords or browse all posts.",
+      "general": "No posts are currently available. Please check back soon.",
+      "viewAll": "View All Posts"
+    }
+  },
+  "projects": {
+    "title": "Our Projects",
+    "subtitle": "Showcasing our technical expertise and delivery capabilities",
+    "hero": {
+      "badge": "Innovation & Impact",
+      "title": {
+        "prefix": "Discover Our",
+        "highlight": "Expert Work"
+      },
+      "description": "Explore cutting-edge projects that showcase our expertise in systems, cloud, security, and design. Real results from real projects.",
+      "cta": {
+        "primary": "View All Projects",
+        "secondary": "Start Your Project"
+      }
+    },
+    "viewProject": "View Project",
+    "technologies": "Technologies",
+    "client": "Client",
+    "duration": "Duration",
+    "results": "Results"
+  },
+  "about": {
+    "hero": {
+      "badge": "Welcome",
+      "title": "About Us",
+      "subtitle": "We are passionate about creating meaningful experiences and sharing our expertise through dedication, creativity, and a commitment to excellence in everything we do.",
+      "values": {
+        "quality": "Quality",
+        "transparency": "Transparency",
+        "reliability": "Reliability",
+        "innovation": "Innovation"
+      },
+      "stats": {
+        "projects": "100+",
+        "projectsLabel": "Works Created",
+        "experience": "10+",
+        "experienceLabel": "Years Experience",
+        "satisfaction": "100%",
+        "satisfactionLabel": "Success Rate"
+      },
+      "status": {
+        "active": "Active",
+        "trusted": "Trusted"
+      },
+      "cta": {
+        "primary": "Learn More",
+        "secondary": "Contact Us"
+      }
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "We are dedicated to creating meaningful connections and sharing our expertise through our passion, knowledge, and commitment to making a positive impact. Our team works together to bring ideas to life and achieve meaningful results."
+    },
+    "values": {
+      "quality": {
+        "title": "Quality First",
+        "description": "We maintain the highest standards in everything we do, ensuring exceptional results and experiences."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "description": "Clear communication and honest sharing throughout our journey together."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "description": "Consistent excellence and dependable quality you can always count on."
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Creative approaches and forward-thinking ideas to bring visions to life."
+      }
+    },
+    "offerings": {
+      "title": "What We Do",
+      "subtitle": "Discover our approach and how we can help bring your vision to life",
+      "consultation": {
+        "title": "Discovery",
+        "description": "Understanding your needs and exploring possibilities to create the perfect solution.",
+        "features": {
+          "strategy": "Understanding your vision and goals",
+          "planning": "Exploring possibilities and options",
+          "analysis": "Identifying opportunities and solutions"
+        }
+      },
+      "implementation": {
+        "title": "Creation",
+        "description": "Bringing ideas to life with attention to detail and a focus on quality.",
+        "features": {
+          "delivery": "Bringing your vision to reality",
+          "management": "Guiding the process from start to finish",
+          "quality": "Ensuring excellence in every detail"
+        }
+      },
+      "support": {
+        "title": "Support",
+        "description": "Ongoing assistance and care to ensure everything continues to work beautifully.",
+        "features": {
+          "ongoing": "Continued support and assistance",
+          "maintenance": "Keeping everything running smoothly",
+          "training": "Sharing knowledge and expertise"
+        }
+      },
+      "training": {
+        "title": "Growth",
+        "description": "Helping you and your team develop skills and knowledge for continued success.",
+        "features": {
+          "knowledge": "Sharing expertise and insights",
+          "skills": "Developing new capabilities",
+          "certification": "Building confidence and competence"
+        }
+      }
+    },
+    "process": {
+      "title": "Our Approach",
+      "subtitle": "A simple, clear process that brings your ideas to life",
+      "discovery": {
+        "title": "Discovery",
+        "description": "Getting to know you and understanding what you want to achieve.",
+        "duration": "1-2 sessions"
+      },
+      "planning": {
+        "title": "Planning",
+        "description": "Creating a clear roadmap and setting expectations for what we'll accomplish together.",
+        "duration": "1-2 weeks"
+      },
+      "implementation": {
+        "title": "Creation",
+        "description": "Bringing your vision to life with regular updates and attention to quality.",
+        "duration": "2-8 weeks"
+      },
+      "delivery": {
+        "title": "Launch",
+        "description": "Delivering your completed project with everything you need to succeed.",
+        "duration": "1 week"
+      },
+      "support": {
+        "title": "Support",
+        "description": "Continued care and assistance to ensure everything works beautifully.",
+        "duration": "Ongoing"
+      }
+    },
+    "expertise": {
+      "title": "What We're Good At",
+      "subtitle": "Areas where we excel and can make a real difference",
+      "strategy": {
+        "title": "Planning",
+        "areas": {
+          "planning": "Understanding goals and creating plans",
+          "analysis": "Finding the best ways to achieve results",
+          "optimization": "Making things work better and more efficiently"
+        }
+      },
+      "operations": {
+        "title": "Execution",
+        "areas": {
+          "efficiency": "Getting things done well and on time",
+          "processes": "Creating smooth, effective workflows",
+          "quality": "Ensuring everything meets high standards"
+        }
+      },
+      "technology": {
+        "title": "Technology",
+        "areas": {
+          "solutions": "Using technology to solve problems",
+          "integration": "Making different systems work together",
+          "support": "Keeping everything running smoothly"
+        }
+      },
+      "creative": {
+        "title": "Creativity",
+        "areas": {
+          "design": "Creating beautiful, functional designs",
+          "innovation": "Coming up with new and better ideas",
+          "expression": "Telling stories and sharing messages effectively"
+        }
+      }
+    },
+    "successStories": {
+      "title": "Success Stories",
+      "subtitle": "Real results from real projects",
+      "badge": "Success Story",
+      "improvement": {
+        "title": "Making Things Better",
+        "description": "Helped improve processes and make everything work more smoothly.",
+        "metrics": {
+          "efficiency": "35% improvement in efficiency",
+          "cost": "25% reduction in costs"
+        }
+      },
+      "growth": {
+        "title": "Growth & Development",
+        "description": "Supported growth and development with guidance and implementation.",
+        "metrics": {
+          "performance": "40% increase in performance",
+          "satisfaction": "95% satisfaction rate"
+        }
+      },
+      "transformation": {
+        "title": "Transformation",
+        "description": "Complete transformation that brought new possibilities to life.",
+        "metrics": {
+          "results": "50% faster delivery",
+          "success": "100% success rate"
+        }
+      }
+    },
+    "collaboration": {
+      "title": "How We Work Together",
+      "subtitle": "Flexible ways to collaborate that work for you",
+      "project": {
+        "title": "Project Work",
+        "description": "Working on specific projects with clear goals and timelines"
+      },
+      "ongoing": {
+        "title": "Ongoing Support",
+        "description": "Continued support and assistance as you need it"
+      },
+      "partnership": {
+        "title": "Partnership",
+        "description": "Long-term collaboration for ongoing success and growth"
+      }
+    },
+    "cta": {
+      "title": "Ready to get started?",
+      "description": "Let's talk about how we can help bring your ideas to life",
+      "primary": "Get Started",
+      "secondary": "Learn More"
+    }
+  },
+  "faqs": {
+    "hero": {
+      "badge": "Find Answers",
+      "title": "Frequently Asked Questions",
+      "description": "Get quick answers to common questions about our offerings, processes, and how we can help you. Everything you need to know in one place.",
+      "searchPlaceholder": "Search for answers...",
+      "searchButton": "Search",
+      "stats": {
+        "categories": "12 Categories",
+        "expertAnswers": "Expert Answers",
+        "updatedRegularly": "Updated Regularly"
+      },
+      "helpText": "Can't find what you're looking for?",
+      "contactUs": "Contact us →",
+      "preview": {
+        "general": "What is this about?",
+        "generalDesc": "Learn about our mission and what we offer...",
+        "process": "How does this work?",
+        "processDesc": "Understand our approach and methodology...",
+        "support": "How can you help me?",
+        "supportDesc": "Get assistance and ongoing support..."
+      },
+      "categories": {
+        "general": "General",
+        "process": "Process",
+        "support": "Support",
+        "quality": "Quality"
+      }
+    },
+    "categories": {
+      "all": "All Questions",
+      "general": "General",
+      "services": "Services",
+      "whyChooseUs": "Why Choose Us",
+      "process": "Process",
+      "technology": "Technology",
+      "support": "Support",
+      "quality": "Quality",
+      "engagement": "Engagement",
+      "training": "Training",
+      "consultation": "Consultation",
+      "implementation": "Implementation"
+    },
+    "content": {
+      "noResults": "No FAQs found",
+      "noResultsDescription": "Try adjusting your search or filter criteria.",
+      "wasHelpful": "Was this helpful?",
+      "yes": "Yes",
+      "no": "No",
+      "views": "views",
+      "helpful": "helpful",
+      "notHelpful": "not helpful"
+    },
+    "cta": {
+      "title": "Ready to work with us?",
+      "description": "Let's discuss how we can help you achieve your goals and provide the solutions you need.",
+      "contactUs": "Contact Us",
+      "viewServices": "View Services"
+    },
+    "browseByCategory": "Browse by Category"
+  },
+  "contact": {
+    "hero": {
+      "badge": "Professional Consultation",
+      "title": "Let's Start a Conversation",
+      "description": "Ready to discuss your needs and explore how we can help you achieve your goals? Our team is here to listen and provide solutions.",
+      "primaryCTA": "Get Started",
+      "emailCTA": "Send Email",
+      "chatMessage1": "Hi! I'd like to discuss my needs...",
+      "chatMessage2": "Great! Let's explore how we can help you.",
+      "chatMessage3": "Perfect! When can we begin?"
+    },
+    "title": "Get in Touch",
+    "subtitle": "Ready to start your next project? Let's talk.",
+    "form": {
+      "title": "Get in Touch",
+      "subtitle": "Tell us about your needs and we'll get back to you within 24 hours.",
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "company": "Company",
+      "subject": "Subject",
+      "message": "Message",
+      "serviceType": "Service Type",
+      "enterFullName": "Enter your full name",
+      "enterEmail": "Enter your email address",
+      "enterCompany": "Enter your company name",
+      "selectSubject": "Select a subject",
+      "selectServiceType": "Select service type",
+      "tellUsHow": "Tell us about your needs, requirements, timeline, and any specific challenges you're facing...",
+      "characters": "characters",
+      "sendMessage": "Send Message",
+      "sendingMessage": "Sending Message...",
+      "subjects": {
+        "general": "General Inquiry",
+        "consultation": "Consultation",
+        "service": "Service Request",
+        "support": "Support",
+        "partnership": "Partnership",
+        "other": "Other"
+      },
+      "serviceTypes": {
+        "newProject": "New Project",
+        "existingService": "Existing Service Enhancement",
+        "upgrade": "Service Upgrade",
+        "maintenance": "Ongoing Maintenance",
+        "training": "Training"
+      },
+      "validation": {
+        "nameRequired": "Full name is required",
+        "emailRequired": "Email address is required",
+        "emailInvalid": "Please enter a valid email address",
+        "companyRequired": "Company name is required",
+        "subjectRequired": "Please select a subject",
+        "messageRequired": "Message is required",
+        "messageTooShort": "Message must be at least 20 characters"
+      }
+    },
+    "success": {
+      "title": "Message Sent Successfully!",
+      "description": "Thank you for reaching out. We'll review your message and get back to you within 24 hours.",
+      "sendAnother": "Send Another Message"
+    },
+    "contactInfo": {
+      "title": "Contact Information",
+      "email": {
+        "title": "Email Support",
+        "description": "For general inquiries and service discussions",
+        "value": "hello@yourcompany.com"
+      },
+      "phone": {
+        "title": "Phone Support",
+        "description": "For urgent matters and consultations",
+        "value": "+1 (555) 123-4567"
+      },
+      "location": {
+        "title": "Headquarters",
+        "description": "Remote-first with flexible availability",
+        "value": "Remote & On-site"
+      },
+      "hours": {
+        "title": "Support Hours",
+        "description": "Available for consultations and support",
+        "value": "Mon-Fri, 9AM-6PM EST"
+      }
+    },
+    "quickLinks": {
+      "title": "Quick Links",
+      "faq": {
+        "title": "FAQ",
+        "description": "Find answers to common questions"
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "description": "Learn about our data practices"
+      },
+      "about": {
+        "title": "About Us",
+        "description": "Learn more about our team"
+      }
+    },
+    "services": {
+      "title": "Our Services",
+      "consultation": {
+        "title": "Consultation",
+        "description": "Expert advice and strategic planning"
+      },
+      "implementation": {
+        "title": "Implementation",
+        "description": "Professional service delivery"
+      },
+      "support": {
+        "title": "Support",
+        "description": "Ongoing assistance and maintenance"
+      },
+      "training": {
+        "title": "Training",
+        "description": "Knowledge transfer and education"
+      }
+    },
+          "trust": {
+        "title": "Why Trust Us",
+        "verifiedProjects": "50+ Clients Served",
+        "transparentReporting": "Transparent Communication",
+        "customerSupport": "24/7 Support Available"
+      },
+      "response": {
+        "title": "Why Choose Us",
+        "quick": {
+          "title": "Quick Response",
+          "description": "We typically respond within 24 hours"
+        },
+        "secure": {
+          "title": "Secure Communication",
+          "description": "Your information is protected and confidential"
+        },
+        "helpful": {
+          "title": "Helpful Support",
+          "description": "Expert guidance and personalized solutions"
+        }
+      }
+  }
+}

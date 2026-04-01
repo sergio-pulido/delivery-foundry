@@ -1,0 +1,746 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ha ocurrido un error",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "learnMore": "Saber Más",
+    "getStarted": "Comenzar",
+    "contactUs": "Contáctanos",
+    "viewAll": "Ver Todo",
+    "readMore": "Leer Más",
+    "backToTop": "Volver Arriba"
+  },
+  "navbar": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "signIn": "Iniciar Sesión",
+    "getStarted": "Comenzar"
+  },
+  "hero": {
+    "title": "Ingeniería con alma",
+    "subtitle": "Plataformas críticas, APIs sólidas, cloud seguro",
+    "description": "Construimos sistemas fiables, medibles y seguros con un enfoque senior y práctico. Automatización por defecto, seguridad desde el diseño, observabilidad desde el día uno.",
+    "ctaPrimary": "Iniciar Proyecto",
+    "ctaSecondary": "Ver Nuestro Trabajo",
+    "stats": {
+      "projects": "50+",
+      "projectsLabel": "Proyectos Entregados",
+      "uptime": "99.9%",
+      "uptimeLabel": "Tiempo Activo del Sistema",
+      "security": "100%",
+      "securityLabel": "Auditorías de Seguridad Aprobadas"
+    }
+  },
+  "services": {
+    "title": "Qué Hacemos",
+    "subtitle": "Soluciones IT integrales para empresas modernas",
+    "hero": {
+      "badge": "Soluciones Integrales",
+      "title": {
+        "prefix": "Servicios IT",
+        "highlight": "Expertos"
+      },
+      "description": "Desde desarrollo de sistemas hasta infraestructura cloud, auditorías de seguridad hasta diseño UX/UI - entregamos soluciones IT integrales que impulsan tu negocio hacia adelante.",
+      "stats": {
+        "projects": {
+          "value": "100+",
+          "label": "Proyectos Entregados"
+        },
+        "experience": {
+          "value": "10+",
+          "label": "Años de Experiencia"
+        },
+        "satisfaction": {
+          "value": "100%",
+          "label": "Satisfacción del Cliente"
+        }
+      }
+    },
+    "systems": {
+      "title": "Sistemas",
+      "description": "Arquitectura y desarrollo de apps web, plataformas SaaS y APIs",
+      "features": [
+        "Bun/Nest/Node + Postgres/Drizzle",
+        "Integraciones de pagos y notificaciones",
+        "Migraciones y refactors con foco en fiabilidad"
+      ]
+    },
+    "cloud": {
+      "title": "Cloud",
+      "description": "Infraestructura como código, orquestación de contenedores y pipelines CI/CD",
+      "features": [
+        "Terraform/Ansible & Docker Swarm/K8s",
+        "GitLab CI/CD y entornos multi-tenant",
+        "Optimización de costes y recuperación ante desastres"
+      ]
+    },
+    "security": {
+      "title": "Seguridad",
+      "description": "Revisiones de seguridad integrales, hardening y cumplimiento",
+      "features": [
+        "Revisiones de seguridad de arquitectura y código",
+        "Pruebas de seguridad en contenedores (Trivy, Falco)",
+        "WAF/Rate-limiting y políticas de seguridad"
+      ]
+    },
+    "studio": {
+      "title": "Studio",
+      "description": "Diseño UX/UI pragmático y optimización de rendimiento",
+      "features": [
+        "Diseño UX/UI funcional",
+        "Prototipado rápido",
+        "Auditorías de rendimiento y accesibilidad"
+      ]
+    }
+  },
+  "whyChooseUs": {
+    "title": "Por Qué Mynewprojectname",
+    "subtitle": "Experiencia senior, entrega práctica, resultados probados",
+    "reasons": [
+      {
+        "title": "Senior, Práctico",
+        "description": "Menos humo, más entrega. Hacemos las cosas de manera eficiente y efectiva."
+      },
+      {
+        "title": "Automatización por Defecto",
+        "description": "Pipelines, IaC y tests integrales desde el día uno."
+      },
+      {
+        "title": "Seguridad desde el Diseño",
+        "description": "Controles esenciales y mejores prácticas integrados en cada solución."
+      },
+      {
+        "title": "Observabilidad Primero",
+        "description": "Métricas, logs y alertas para mantener tus sistemas saludables."
+      },
+      {
+        "title": "Sin Lock-in Innecesario",
+        "description": "Soluciones estándar y portables que crecen con tu negocio."
+      }
+    ]
+  },
+  "process": {
+    "title": "Nuestro Proceso",
+    "subtitle": "Claro, predecible y orientado a resultados",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery",
+        "description": "1-2 sesiones para entender tus objetivos, restricciones y métricas de éxito."
+      },
+      {
+        "number": "02",
+        "title": "Auditoría & Plan",
+        "description": "Evaluación de riesgos, arquitectura objetivo y roadmap de implementación accionable."
+      },
+      {
+        "number": "03",
+        "title": "Implementación",
+        "description": "Sprints cortos con demos regulares y pull requests auditables."
+      },
+      {
+        "number": "04",
+        "title": "Observabilidad",
+        "description": "Paneles integrales, alertas y runbooks operacionales."
+      },
+      {
+        "number": "05",
+        "title": "Entrega",
+        "description": "Documentación completa, formación y plan de mejora continua."
+      }
+    ]
+  },
+  "techStack": {
+    "title": "Stack de Referencia",
+    "subtitle": "Tecnologías modernas, fiables y probadas en batalla",
+    "frontend": {
+      "title": "Frontend",
+      "technologies": ["Next.js + TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"]
+    },
+    "backend": {
+      "title": "Backend",
+      "technologies": ["Bun/Hono", "NestJS", "Node.js", "PostgreSQL + Drizzle", "Redis", "RabbitMQ"]
+    },
+    "infrastructure": {
+      "title": "Infraestructura",
+      "technologies": ["Docker Swarm/K8s", "Traefik", "Terraform", "Ansible", "Hetzner/AWS"]
+    },
+    "monitoring": {
+      "title": "Monitoring & Logs",
+      "technologies": ["Prometheus", "Grafana", "Loki", "Alertmanager", "Sentry"]
+    },
+    "security": {
+      "title": "Seguridad",
+      "technologies": ["Fail2Ban", "CrowdSec", "ModSecurity WAF", "Trivy", "Falco", "2FA"]
+    }
+  },
+  "caseStudies": {
+    "title": "Casos de Estudio",
+    "subtitle": "Resultados reales de proyectos reales",
+    "b2bSaaS": {
+      "title": "Plataforma B2B SaaS",
+      "description": "Migración a Swarm con GitLab CI/CD",
+      "results": ["Despliegues en 7 minutos", "35% reducción de errores", "Escalabilidad mejorada"]
+    },
+    "ecommerce": {
+      "title": "Plataforma E-commerce",
+      "description": "Implementación de observabilidad completa",
+      "results": ["48% reducción MTTR", "22% ahorro en costes cloud", "Monitoring mejorado"]
+    },
+    "fintech": {
+      "title": "Startup Fintech",
+      "description": "Hardening de seguridad y cumplimiento",
+      "results": ["Superficie de ataque reducida", "Cumplimiento básico", "Implementación WAF"]
+    }
+  },
+  "engagement": {
+    "title": "Modelos de Colaboración",
+    "subtitle": "Soluciones flexibles para tus necesidades",
+    "projectDelivery": {
+      "title": "Entrega de Proyecto",
+      "description": "Alcance y precio fijos para proyectos bien definidos",
+      "features": ["Entregables claros", "Timeline fijo", "Costes predecibles"]
+    },
+    "retainer": {
+      "title": "Retainer Mensual",
+      "description": "Soporte continuo SRE/DevOps y desarrollo de features",
+      "features": ["Equipo dedicado", "Alcance flexible", "Mejora continua"]
+    },
+    "securityReview": {
+      "title": "Revisión de Seguridad",
+      "description": "Auditoría integral y recomendaciones de hardening",
+      "features": ["Revisión de arquitectura", "Análisis de código", "Plan de hardening"]
+    }
+  },
+  "cta": {
+    "title": "¿Listo para sistemas fiables, medibles y seguros?",
+    "subtitle": "Construyamos algo increíble juntos",
+    "primary": "Iniciar Proyecto",
+    "secondary": "Programar Llamada",
+    "email": "hello@mynewprojectname.com"
+  },
+  "footer": {
+    "description": "Ingeniería con alma. Plataformas críticas, APIs sólidas, cloud seguro.",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "faqs": "Preguntas Frecuentes",
+    "legal": "Legal",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos y Condiciones",
+    "cookies": "Política de Cookies",
+    "copyright": "© 2024 Mynewprojectname. Todos los derechos reservados."
+  },
+  "blog": {
+    "title": "Insights y Actualizaciones",
+    "subtitle": "Insights técnicos, conocimiento del sector y actualizaciones de la empresa",
+    "readMore": "Leer Más",
+    "publishedOn": "Publicado el",
+    "author": "Por",
+    "categories": "Categorías",
+    "tags": "Etiquetas",
+    "relatedPosts": "Posts Relacionados",
+    "hero": {
+      "badge": "Últimos Insights",
+      "title": {
+        "prefix": "Nuestro",
+        "highlight": "Blog"
+      },
+      "description": "Descubre insights, conocimiento del sector y actualizaciones de la empresa. Mantente informado sobre las últimas tendencias, mejores prácticas e información valiosa para ayudarte a tener éxito.",
+      "exploreButton": "Explorar Artículos",
+      "featuredButton": "Posts Destacados",
+      "stats": {
+        "articles": {
+          "value": "150+",
+          "label": "Artículos"
+        },
+        "categories": {
+          "value": "12",
+          "label": "Categorías"
+        },
+        "authors": {
+          "value": "25+",
+          "label": "Expertos"
+        }
+      },
+      "featuredArticle": {
+        "title": "Últimas Tendencias e Insights del Sector",
+        "excerpt": "Descubre las tendencias más importantes que están dando forma a nuestro sector hoy"
+      },
+      "recentArticle1": {
+        "title": "Guía de Mejores Prácticas"
+      },
+      "recentArticle2": {
+        "title": "Historias de Éxito"
+      },
+      "latestUpdate": {
+        "title": "Última Actualización",
+        "description": "Nuevo artículo publicado esta semana"
+      }
+    },
+    "results": {
+      "title": "Resultados de Búsqueda",
+      "article": "artículo",
+      "articles": "artículos",
+      "found": "encontrados",
+      "for": "para",
+      "in": "en",
+      "featured": "solo destacados"
+    },
+    "latest": {
+      "title": "Últimos Posts"
+    },
+    "filters": {
+      "show": "Mostrar Filtros",
+      "hide": "Ocultar Filtros"
+    },
+    "pagination": {
+      "page": "Página",
+      "of": "de",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "noResults": {
+      "title": "No se encontraron posts",
+      "search": "No hay posts que coincidan con tu búsqueda de \"{search}\". Intenta con diferentes palabras clave o navega por todos los posts.",
+      "general": "No hay posts disponibles actualmente. Por favor, vuelve a revisar pronto.",
+      "viewAll": "Ver Todos los Posts"
+    }
+  },
+  "projects": {
+    "title": "Nuestros Proyectos",
+    "subtitle": "Mostrando nuestra experiencia técnica y capacidades de entrega",
+    "hero": {
+      "badge": "Innovación e Impacto",
+      "title": {
+        "prefix": "Descubre Nuestro",
+        "highlight": "Trabajo Experto"
+      },
+      "description": "Explora proyectos de vanguardia que muestran nuestra experiencia en sistemas, cloud, seguridad y diseño. Resultados reales de proyectos reales.",
+      "cta": {
+        "primary": "Ver Todos los Proyectos",
+        "secondary": "Iniciar Tu Proyecto"
+      }
+    },
+    "viewProject": "Ver Proyecto",
+    "technologies": "Tecnologías",
+    "client": "Cliente",
+    "duration": "Duración",
+    "results": "Resultados"
+  },
+  "about": {
+    "hero": {
+      "badge": "Bienvenido",
+      "title": "Sobre Nosotros",
+      "subtitle": "Somos apasionados por crear experiencias significativas y entregar valor a través de dedicación, creatividad y compromiso con la excelencia en todo lo que hacemos.",
+      "values": {
+        "quality": "Calidad",
+        "transparency": "Transparencia",
+        "reliability": "Confiabilidad",
+        "innovation": "Innovación"
+      },
+      "stats": {
+        "projects": "100+",
+        "projectsLabel": "Proyectos Completados",
+        "experience": "10+",
+        "experienceLabel": "Años de Experiencia",
+        "satisfaction": "100%",
+        "satisfactionLabel": "Tasa de Satisfacción"
+      },
+      "status": {
+        "active": "Activo",
+        "trusted": "Confiado"
+      },
+      "cta": {
+        "primary": "Conoce Más",
+        "secondary": "Contáctanos"
+      }
+    },
+    "mission": {
+      "title": "Nuestra Misión",
+      "description": "Nos dedicamos a crear conexiones significativas y entregar valor a través de nuestra pasión, experiencia y compromiso de hacer un impacto positivo. Nuestro equipo trabaja junto para dar vida a las ideas y lograr resultados significativos."
+    },
+    "values": {
+      "quality": {
+        "title": "Calidad Primero",
+        "description": "Mantenemos los más altos estándares en todo lo que hacemos, asegurando resultados excepcionales."
+      },
+      "transparency": {
+        "title": "Transparencia",
+        "description": "Comunicación clara y retroalimentación honesta durante toda nuestra colaboración."
+      },
+      "reliability": {
+        "title": "Confiabilidad",
+        "description": "Entrega consistente y soporte confiable en el que puedes contar."
+      },
+      "innovation": {
+        "title": "Innovación",
+        "description": "Soluciones creativas y enfoques visionarios para los desafíos."
+      }
+    },
+    "offerings": {
+      "title": "Lo Que Hacemos",
+      "subtitle": "Descubre nuestro enfoque y cómo podemos ayudar a dar vida a tu visión",
+      "consultation": {
+        "title": "Descubrimiento",
+        "description": "Entender tus necesidades y explorar posibilidades para crear la solución perfecta.",
+        "features": {
+          "strategy": "Entender tu visión y objetivos",
+          "planning": "Explorar posibilidades y opciones",
+          "analysis": "Identificar oportunidades y soluciones"
+        }
+      },
+      "implementation": {
+        "title": "Creación",
+        "description": "Dar vida a las ideas con atención al detalle y enfoque en la calidad.",
+        "features": {
+          "delivery": "Llevar tu visión a la realidad",
+          "management": "Guiar el proceso de principio a fin",
+          "quality": "Asegurar excelencia en cada detalle"
+        }
+      },
+      "support": {
+        "title": "Soporte",
+        "description": "Asistencia continua y cuidado para asegurar que todo continúe funcionando perfectamente.",
+        "features": {
+          "ongoing": "Soporte y asistencia continua",
+          "maintenance": "Mantener todo funcionando sin problemas",
+          "training": "Compartir conocimientos y experiencia"
+        }
+      },
+      "training": {
+        "title": "Crecimiento",
+        "description": "Ayudarte a ti y a tu equipo a desarrollar habilidades y conocimientos para el éxito continuo.",
+        "features": {
+          "knowledge": "Compartir experiencia e insights",
+          "skills": "Desarrollar nuevas capacidades",
+          "certification": "Construir confianza y competencia"
+        }
+      }
+    },
+    "process": {
+      "title": "Nuestro Enfoque",
+      "subtitle": "Un proceso simple y claro que da vida a tus ideas",
+      "discovery": {
+        "title": "Descubrimiento",
+        "description": "Conocernos y entender lo que quieres lograr.",
+        "duration": "1-2 sesiones"
+      },
+      "planning": {
+        "title": "Planificación",
+        "description": "Crear un roadmap claro y establecer expectativas para lo que lograremos juntos.",
+        "duration": "1-2 semanas"
+      },
+      "implementation": {
+        "title": "Creación",
+        "description": "Dar vida a tu visión con actualizaciones regulares y atención a la calidad.",
+        "duration": "2-8 semanas"
+      },
+      "delivery": {
+        "title": "Lanzamiento",
+        "description": "Entregar tu proyecto completado con todo lo que necesitas para tener éxito.",
+        "duration": "1 semana"
+      },
+      "support": {
+        "title": "Soporte",
+        "description": "Cuidado continuo y asistencia para asegurar que todo funcione perfectamente.",
+        "duration": "Continuo"
+      }
+    },
+    "expertise": {
+      "title": "En Qué Somos Buenos",
+      "subtitle": "Áreas donde sobresalimos y podemos hacer una diferencia real",
+      "strategy": {
+        "title": "Planificación",
+        "areas": {
+          "planning": "Entender objetivos y crear planes",
+          "analysis": "Encontrar las mejores formas de lograr resultados",
+          "optimization": "Hacer que las cosas funcionen mejor y más eficientemente"
+        }
+      },
+      "operations": {
+        "title": "Ejecución",
+        "areas": {
+          "efficiency": "Hacer las cosas bien y a tiempo",
+          "processes": "Crear flujos de trabajo suaves y efectivos",
+          "quality": "Asegurar que todo cumpla con altos estándares"
+        }
+      },
+      "technology": {
+        "title": "Tecnología",
+        "areas": {
+          "solutions": "Usar tecnología para resolver problemas",
+          "integration": "Hacer que diferentes sistemas trabajen juntos",
+          "support": "Mantener todo funcionando sin problemas"
+        }
+      },
+      "creative": {
+        "title": "Creatividad",
+        "areas": {
+          "design": "Crear diseños hermosos y funcionales",
+          "innovation": "Generar nuevas y mejores ideas",
+          "expression": "Contar historias y compartir mensajes efectivamente"
+        }
+      }
+    },
+    "successStories": {
+      "title": "Historias de Éxito",
+      "subtitle": "Resultados reales de proyectos reales",
+      "badge": "Historia de Éxito",
+      "improvement": {
+        "title": "Haciendo las Cosas Mejor",
+        "description": "Ayudamos a mejorar procesos y hacer que todo funcione más suavemente.",
+        "metrics": {
+          "efficiency": "35% mejora en eficiencia",
+          "cost": "25% reducción de costos"
+        }
+      },
+      "growth": {
+        "title": "Crecimiento y Desarrollo",
+        "description": "Apoyamos el crecimiento y desarrollo con orientación e implementación.",
+        "metrics": {
+          "performance": "40% aumento en rendimiento",
+          "satisfaction": "95% tasa de satisfacción"
+        }
+      },
+      "transformation": {
+        "title": "Transformación",
+        "description": "Transformación completa que dio vida a nuevas posibilidades.",
+        "metrics": {
+          "results": "50% entrega más rápida",
+          "success": "100% tasa de éxito"
+        }
+      }
+    },
+    "collaboration": {
+      "title": "Cómo Trabajamos Juntos",
+      "subtitle": "Formas flexibles de colaborar que funcionan para ti",
+      "project": {
+        "title": "Trabajo por Proyecto",
+        "description": "Trabajar en proyectos específicos con objetivos y cronogramas claros"
+      },
+      "ongoing": {
+        "title": "Soporte Continuo",
+        "description": "Soporte y asistencia continuos según lo necesites"
+      },
+      "partnership": {
+        "title": "Asociación",
+        "description": "Colaboración a largo plazo para éxito y crecimiento continuos"
+      }
+    },
+    "cta": {
+      "title": "¿Listo para comenzar?",
+      "description": "Hablemos sobre cómo podemos ayudar a dar vida a tus ideas",
+      "primary": "Comenzar",
+      "secondary": "Conoce Más"
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Consulta Profesional",
+      "title": "Iniciemos una Conversación",
+      "description": "¿Listo para discutir tus necesidades y explorar cómo podemos ayudarte a alcanzar tus objetivos? Nuestro equipo está aquí para escuchar y proporcionar soluciones.",
+      "primaryCTA": "Comenzar",
+      "emailCTA": "Enviar Email",
+      "chatMessage1": "¡Hola! Me gustaría discutir mis necesidades...",
+      "chatMessage2": "¡Genial! Exploremos cómo podemos ayudarte.",
+      "chatMessage3": "¡Perfecto! ¿Cuándo podemos comenzar?"
+    },
+    "title": "Ponte en Contacto",
+    "subtitle": "¿Listo para iniciar tu próximo proyecto? Hablemos.",
+    "form": {
+      "title": "Ponte en Contacto",
+      "subtitle": "Cuéntanos sobre tus necesidades y te responderemos en 24 horas.",
+      "fullName": "Nombre Completo",
+      "emailAddress": "Dirección de Email",
+      "company": "Empresa",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "serviceType": "Tipo de Servicio",
+      "enterFullName": "Ingresa tu nombre completo",
+      "enterEmail": "Ingresa tu dirección de email",
+      "enterCompany": "Ingresa el nombre de tu empresa",
+      "selectSubject": "Selecciona un asunto",
+      "selectServiceType": "Selecciona tipo de servicio",
+      "tellUsHow": "Cuéntanos sobre tus necesidades, requisitos, timeline y cualquier desafío específico que estés enfrentando...",
+      "characters": "caracteres",
+      "sendMessage": "Enviar Mensaje",
+      "sendingMessage": "Enviando Mensaje...",
+      "subjects": {
+        "general": "Consulta General",
+        "consultation": "Consulta",
+        "service": "Solicitud de Servicio",
+        "support": "Soporte",
+        "partnership": "Colaboración",
+        "other": "Otro"
+      },
+      "serviceTypes": {
+        "newProject": "Proyecto Nuevo",
+        "existingService": "Mejora de Servicio Existente",
+        "upgrade": "Actualización de Servicio",
+        "maintenance": "Mantenimiento Continuo",
+        "training": "Capacitación"
+      },
+      "validation": {
+        "nameRequired": "El nombre completo es requerido",
+        "emailRequired": "La dirección de email es requerida",
+        "emailInvalid": "Por favor ingresa una dirección de email válida",
+        "companyRequired": "El nombre de la empresa es requerido",
+        "subjectRequired": "Por favor selecciona un asunto",
+        "messageRequired": "El mensaje es requerido",
+        "messageTooShort": "El mensaje debe tener al menos 20 caracteres"
+      }
+    },
+    "success": {
+      "title": "¡Mensaje Enviado con Éxito!",
+      "description": "Gracias por contactarnos. Revisaremos tu mensaje y te responderemos en 24 horas.",
+      "sendAnother": "Enviar Otro Mensaje"
+    },
+    "contactInfo": {
+      "title": "Información de Contacto",
+      "email": {
+        "title": "Soporte por Email",
+        "description": "Para consultas generales y discusiones de servicios",
+        "value": "hello@yourcompany.com"
+      },
+      "phone": {
+        "title": "Soporte Telefónico",
+        "description": "Para asuntos urgentes y consultas",
+        "value": "+1 (555) 123-4567"
+      },
+      "location": {
+        "title": "Sede",
+        "description": "Remoto primero con disponibilidad presencial",
+        "value": "Remoto y Presencial"
+      },
+      "hours": {
+        "title": "Horario de Soporte",
+        "description": "Disponible para consultas y soporte",
+        "value": "Lun-Vie, 9AM-6PM EST"
+      }
+    },
+    "quickLinks": {
+      "title": "Enlaces Rápidos",
+      "faq": {
+        "title": "FAQ",
+        "description": "Encuentra respuestas a preguntas comunes"
+      },
+      "privacy": {
+        "title": "Política de Privacidad",
+        "description": "Conoce nuestras prácticas de datos"
+      },
+      "about": {
+        "title": "Sobre Nosotros",
+        "description": "Conoce más sobre nuestro equipo"
+      }
+    },
+    "services": {
+      "title": "Nuestros Servicios",
+      "consultation": {
+        "title": "Consulta",
+        "description": "Asesoramiento experto y planificación estratégica"
+      },
+      "implementation": {
+        "title": "Implementación",
+        "description": "Entrega profesional de servicios"
+      },
+      "support": {
+        "title": "Soporte",
+        "description": "Asistencia continua y mantenimiento"
+      },
+      "training": {
+        "title": "Capacitación",
+        "description": "Transferencia de conocimiento y educación"
+      }
+    },
+    "trust": {
+      "title": "Por Qué Confiar en Nosotros",
+      "verifiedProjects": "50+ Clientes Atendidos",
+      "transparentReporting": "Comunicación Transparente",
+      "customerSupport": "Soporte 24/7 Disponible"
+    },
+    "response": {
+      "title": "Por Qué Elegirnos",
+      "quick": {
+        "title": "Respuesta Rápida",
+        "description": "Normalmente respondemos en 24 horas"
+      },
+      "secure": {
+        "title": "Comunicación Segura",
+        "description": "Tu información está protegida y es confidencial"
+      },
+      "helpful": {
+        "title": "Soporte Útil",
+        "description": "Orientación experta y soluciones personalizadas"
+      }
+    }
+  },
+  "faqs": {
+    "hero": {
+      "badge": "Encuentra Respuestas",
+      "title": "Preguntas Frecuentes",
+      "description": "Obtén respuestas rápidas a preguntas comunes sobre nuestras ofertas, procesos y cómo podemos ayudarte. Todo lo que necesitas saber en un lugar.",
+      "searchPlaceholder": "Buscar respuestas...",
+      "searchButton": "Buscar",
+      "stats": {
+        "categories": "12 Categorías",
+        "expertAnswers": "Respuestas Expertas",
+        "updatedRegularly": "Actualizado Regularmente"
+      },
+      "helpText": "¿No encuentras lo que buscas?",
+      "contactUs": "Contáctanos →",
+      "preview": {
+        "general": "¿De qué se trata esto?",
+        "generalDesc": "Conoce nuestra misión y lo que ofrecemos...",
+        "process": "¿Cómo funciona esto?",
+        "processDesc": "Entiende nuestro enfoque y metodología...",
+        "support": "¿Cómo puedes ayudarme?",
+        "supportDesc": "Obtén asistencia y soporte continuo..."
+      },
+      "categories": {
+        "general": "General",
+        "process": "Proceso",
+        "support": "Soporte",
+        "quality": "Calidad"
+      }
+    },
+    "categories": {
+      "all": "Todas las Preguntas",
+      "general": "General",
+      "services": "Servicios",
+      "whyChooseUs": "Por Qué Elegirnos",
+      "process": "Proceso",
+      "technology": "Tecnología",
+      "support": "Soporte",
+      "quality": "Calidad",
+      "engagement": "Compromiso",
+      "training": "Capacitación",
+      "consultation": "Consulta",
+      "implementation": "Implementación"
+    },
+    "content": {
+      "noResults": "No se encontraron preguntas frecuentes",
+      "noResultsDescription": "Intenta ajustar tu búsqueda o criterios de filtro.",
+      "wasHelpful": "¿Te fue útil?",
+      "yes": "Sí",
+      "no": "No",
+      "views": "vistas",
+      "helpful": "útil",
+      "notHelpful": "no útil"
+    },
+    "cta": {
+      "title": "¿Listo para trabajar con nosotros?",
+      "description": "Hablemos sobre cómo podemos ayudarte a lograr tus objetivos y proporcionar las soluciones que necesitas.",
+      "contactUs": "Contáctanos",
+      "viewServices": "Ver Servicios"
+    },
+    "browseByCategory": "Explorar por Categoría"
+  }
+}

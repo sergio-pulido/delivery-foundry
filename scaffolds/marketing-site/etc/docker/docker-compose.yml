@@ -1,0 +1,80 @@
+version: '3.9'
+
+# Load environment variables from .env file
+env_file:
+  - .env
+
+services:
+
+  # Web App
+  web:
+    image: registry.gitlab.com/tribenture/mynewprojectname-web-ui:${TAG:-latest}
+    networks:
+      - public-network
+    deploy:
+      placement:
+        constraints:
+          - node.labels.role == app
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+        monitor: 60s
+        max_failure_ratio: 0.3
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: pause
+        monitor: 30s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.mynewprojectname-web.rule=Host(`www.mynewprojectname.com`) || Host(`mynewprojectname.com`)"
+        - "traefik.http.routers.mynewprojectname-web.entrypoints=websecure"
+        - "traefik.http.routers.mynewprojectname-web.tls=true"
+        - "traefik.http.routers.mynewprojectname-web.tls.certresolver=letsencrypt"
+        - "traefik.http.services.mynewprojectname-web.loadbalancer.server.port=80"
+        - "traefik.swarm.network=public-network"
+        - "traefik.http.routers.mynewprojectname-web-http.rule=Host(`mynewprojectname.com`) || Host(`www.mynewprojectname.com`)"
+        - "traefik.http.routers.mynewprojectname-web-http.entrypoints=web"
+        - "traefik.http.routers.mynewprojectname-web-http.middlewares=mynewprojectname-web-https-redirect"
+        - "traefik.http.middlewares.mynewprojectname-web-https-redirect.redirectscheme.scheme=https"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:80/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    environment:
+      - NODE_ENV=production
+      - APP_NAME=web
+      - PORT=80
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+networks:
+  public-network:
+    external: true

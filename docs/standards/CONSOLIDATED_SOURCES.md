@@ -25,6 +25,10 @@ This file records the main legacy inputs merged into `engineering-os-v1`.
 
 - `MASTER_STACK.md` → `MASTER_STACK.md`
 - `ENGINEERING_EXCELLENCE.md` → `ENGINEERING_EXCELLENCE.md`
+- `FRONTEND_DESIGN.md` → `FRONTEND_ENGINEERING.md`
+- `BACKEND_DESIGN.md` → `BACKEND_ENGINEERING.md`
+- `SECURITY_DESIGN.md` → `SECURITY_ENGINEERING.md`
+- `TESTING_DESIGN.md` → `TESTING_STRATEGY.md`
 - `CONTEXT_ENGINEERING.md` → `CONTEXT_ENGINEERING.md`
 - `AGENT_EVALUATION_DESIGN.md` → `AGENT_EVALUATION.md`
 - `MULTI_AGENT_INTEROP.md` → `MULTI_AGENT_INTEROP.md`
@@ -53,7 +57,7 @@ They should either be converted into scaffold kits/blueprints later or kept as e
 - residual `standards/it-os/v3/*` not yet folded into canon → `docs/standards/legacy/it-os/v3/*`
 - `standards/best-practices/*` → `examples/best-practices-reference/*`
 - `templates/starter-new-project/*` → `scaffolds/legacy/starter-new-project/*`
-- `templates/template-web-ui/*` (cleaned copy) → `scaffolds/legacy/web-app-universal-next/*`
+- `templates/template-web-ui/*` (cleaned copy) → `scaffolds/legacy/web-app-universal-next/*`, then promoted selectively into `scaffolds/marketing-site/*`
 - `templates/starter-new-frontend-project/*` (cleaned copy) → `examples/consultpro-dashboard-sample/*`
 
-These imports are preserved for provenance, comparison, and later normalization. They are not automatically part of the golden path until rewritten or promoted explicitly.
+These imports are preserved for provenance, comparison, and later normalization. Material promoted into first-class canonical paths becomes part of the golden path; the legacy copies remain provenance/reference only.

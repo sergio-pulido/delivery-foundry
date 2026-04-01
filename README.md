@@ -51,3 +51,7 @@ This repo now absorbs the canonical standards previously scattered across:
 - `standards/best-practices/`
 - reusable workspace templates formerly held only at the ad-hoc workspace root
 - selected legacy starter structures and reference examples from `workspace-os`
+
+Recent promotions now include:
+- canonical delivery standards for frontend, backend, security, and testing
+- an official static `scaffolds/marketing-site/` scaffold derived from the imported universal Next.js site reference

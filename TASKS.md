@@ -44,6 +44,8 @@ Updated: 2026-03-20
 | ID | Status | Task | Done When |
 |---|---|---|---|
 | T-021 | DONE | Import remaining useful legacy standards and starter references from `workspace-os` | Legacy material lives under `docs/standards/legacy/`, `scaffolds/legacy/`, or `examples/` with provenance documented |
+| T-022 | DONE | Promote selected legacy v3 standards into first-class canonical docs | Frontend, backend, security, and testing standards exist as top-level canonical files |
+| T-023 | DONE | Promote universal Next.js public-site reference into an official static scaffold | `scaffolds/marketing-site/` exists with normalized README, AGENTS, and package metadata |
 
 ## P3 - Quality Expansion
 

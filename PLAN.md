@@ -16,7 +16,9 @@ This repository operates in two layers.
 
 Layer A: Standards and governance
 - `docs/standards/OPERATING_MODEL.md` defines project classes and maturity levels.
-- `docs/templates/` provides reusable product, engineering, security, and release docs.
+- `docs/standards/README.md` indexes consolidated delivery, architecture, context, and agentic standards.
+- `docs/recipes/` provides lightweight execution playbooks for common task classes.
+- `docs/templates/` provides reusable product, engineering, security, release, CI, and workspace-shell templates.
 - `policies/` and `.codex/` define human/agent behavior and completion criteria.
 
 Layer B: Scaffold generation
@@ -43,7 +45,14 @@ Observed gaps:
 - Overlay logic is metadata-only (no file-graph effects yet).
 - Several intended artifacts are placeholders (examples and generator support docs/schema files).
 
-## 4. Execution Plan
+## 4. Consolidation Progress
+
+Completed since the previous snapshot:
+- absorbed agent-execution standards from `tools/agent-development-os/` into `docs/standards/` and `docs/recipes/`
+- absorbed selected `standards/it-os/v3` material into canonical platform and agentic standards
+- added reusable templates for workspace shells, project state, decisions, and CI snippets
+
+## 5. Execution Plan
 
 ### Phase 0: Correctness Hotfixes (P0)
 Goal: unblock valid generation and baseline API compile.
@@ -107,7 +116,7 @@ Exit criteria:
 - Every blueprint has at least one reference output/documented walkthrough.
 - No ambiguous placeholder files remain in active paths.
 
-## 5. Success Metrics
+## 6. Success Metrics
 - Generation success rate: 100% for all core blueprints.
 - Verification fidelity: failures reflect real contract violations, not blueprint mismatch.
 - Kit contract coverage: 100% non-empty manifest/vars/post files.

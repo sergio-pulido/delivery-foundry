@@ -1,0 +1,22 @@
+# GitLab CI/CD example for deploying to Docker Swarm via SSH in the Homelab
+# Make sure to set SSH_PRIVATE_KEY and SWARM_MANAGER (e.g. root@homelab.local) in CI/CD variables
+stages:
+  - deploy
+
+deploy_to_swarm:
+  stage: deploy
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - ssh-keyscan -H $(echo $SWARM_MANAGER | cut -d'@' -f2) >> ~/.ssh/known_hosts
+  script:
+    - docker -H ssh://$SWARM_MANAGER stack deploy -c docker-compose.yml $CI_PROJECT_NAME
+  environment:
+    name: production
+  only:
+    - main

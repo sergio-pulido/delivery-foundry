@@ -1,0 +1,47 @@
+# Consolidated Sources
+
+This file records the main legacy inputs merged into `engineering-os-v1`.
+
+## Imported from `tools/agent-development-os/`
+
+- `00-kernel/*` → `PRINCIPLES.md`
+- `01-routing/context-router.md` → `CONTEXT_ROUTING.md`
+- `01-routing/task-classifier.md` → `TASK_CLASSIFICATION.md`
+- `02-execution/definition-of-ready.md` → `DEFINITION_OF_READY.md`
+- `02-execution/definition-of-done.md` → `DEFINITION_OF_DONE.md`
+- `02-execution/execution-state-machine.md` → `EXECUTION_STATE_MACHINE.md`
+- `02-execution/task-contracts.md` → `TASK_CONTRACTS.md`
+- `02-execution/failure-recovery.md` → `FAILURE_RECOVERY.md`
+- `03-decisions/architecture-decision-trees.md` → `ARCHITECTURE_DECISIONS.md`
+- `03-decisions/refactor-vs-patch.md` → `REFACTOR_VS_PATCH.md`
+- `03-decisions/scope-control.md` → `SCOPE_CONTROL.md`
+- `05-recipes/*` → `docs/recipes/*`
+- `06-templates/adr-template.md` → existing `docs/templates/ADR_TEMPLATE.md`
+- `06-templates/spec-template.md` → existing `docs/templates/SPEC_TEMPLATE.md`
+- `09-memory/*` → distilled into standards and left out as a standalone canon to avoid stale memory docs
+
+## Imported from `standards/it-os/v3/`
+
+- `MASTER_STACK.md` → `MASTER_STACK.md`
+- `ENGINEERING_EXCELLENCE.md` → `ENGINEERING_EXCELLENCE.md`
+- `CONTEXT_ENGINEERING.md` → `CONTEXT_ENGINEERING.md`
+- `AGENT_EVALUATION_DESIGN.md` → `AGENT_EVALUATION.md`
+- `MULTI_AGENT_INTEROP.md` → `MULTI_AGENT_INTEROP.md`
+- `OBSERVABILITY_DESIGN.md` → `OBSERVABILITY.md`
+- `POLICY_AS_CODE_DESIGN.md` → `POLICY_AS_CODE.md`
+- `TECHNOLOGY_RADAR.md` → `TECHNOLOGY_RADAR.md`
+
+## Imported from `standards/best-practices/`
+
+- `docs/PROJECT_STATE.md` → `docs/templates/PROJECT_STATE_TEMPLATE.md`
+- `docs/DECISIONS.md` → `docs/templates/DECISIONS_TEMPLATE.md`
+
+## Imported from `standards/ci-templates/`
+
+- `gh-actions-docker-build.yml` → `docs/templates/ci/gh-actions-docker-build.yml`
+- `gl-swarm-deploy.yml` → `docs/templates/ci/gl-swarm-deploy.yml`
+
+## Evaluated but not directly canonized from `templates/`
+
+The repo-level starter folders under `templates/` are concrete starter projects, not yet normalized engineering-OS templates.
+They should either be converted into scaffold kits/blueprints later or kept as examples until then.

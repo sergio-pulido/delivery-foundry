@@ -14,8 +14,9 @@ This repository converts architectural standards into executable artifacts:
 
 ## Directory layout
 
-- `docs/templates/` — reusable templates
-- `docs/standards/` — compact operating rules
+- `docs/templates/` — reusable templates, including workspace-shell templates and CI snippets
+- `docs/standards/` — canonical engineering, delivery, and agentic operating rules
+- `docs/recipes/` — short execution playbooks for common task classes
 - `scaffolds/` — official starter structures
 - `.codex/` — agent-facing repo guidance
 - `policies/` — cross-cutting enforcement rules
@@ -24,18 +25,26 @@ This repository converts architectural standards into executable artifacts:
 
 ## Recommended adoption order
 
-1. Read `docs/standards/OPERATING_MODEL.md`
+1. Read `docs/standards/OPERATING_MODEL.md` and `docs/standards/README.md`
 2. Use a scaffold from `scaffolds/`
 3. Fill `SPEC_TEMPLATE.md` before implementation
-4. Add `AGENTS.md` and `.codex/` to the target repo
+4. Add `AGENTS.md` and `.codex/` to the target repo or workspace shell
 5. Enforce CI + repo policies
 6. Only then let coding agents implement tasks
 
 ## Core rule
 
 No serious implementation starts without:
-- a spec
-- a definition of done
+- a spec or explicit task brief
+- a definition of ready and done for the change class
 - a test/eval plan
 - explicit ownership
 - rollback awareness
+
+## Consolidation note
+
+This repo now absorbs the canonical standards previously scattered across:
+- `tools/agent-development-os/`
+- `standards/it-os/`
+- `standards/best-practices/`
+- reusable workspace templates formerly held only at the ad-hoc workspace root

@@ -66,3 +66,17 @@ Every standard should classify guidance as:
 ## Golden-path principle
 
 The official path should make the correct choice easier than the clever choice.
+
+## Companion standards
+
+Use this file together with:
+- `README.md`
+- `PRINCIPLES.md`
+- `TASK_CLASSIFICATION.md`
+- `CONTEXT_ROUTING.md`
+- `DEFINITION_OF_READY.md`
+- `EXECUTION_STATE_MACHINE.md`
+- `TASK_CONTRACTS.md`
+- `DEFINITION_OF_DONE.md`
+- `MASTER_STACK.md`
+- `ENGINEERING_EXCELLENCE.md`

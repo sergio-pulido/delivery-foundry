@@ -1,6 +1,6 @@
 # Consolidated Sources
 
-This file records the main legacy inputs merged into `engineering-os-v1`.
+This file records the main legacy inputs merged into `delivery-foundry`.
 
 ## Imported from `tools/agent-development-os/`
 

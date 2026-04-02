@@ -1,6 +1,6 @@
 # Standards Index
 
-This directory is the canonical home for engineering and delivery standards used by `engineering-os-v1`.
+This directory is the canonical home for engineering and delivery standards used by `delivery-foundry`.
 
 It consolidates material that previously lived across:
 - `tools/agent-development-os/`

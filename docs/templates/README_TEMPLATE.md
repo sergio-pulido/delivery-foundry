@@ -21,4 +21,4 @@ Business and technical purpose.
 -
 
 ## Standards followed
-- Engineering OS v1
+- Delivery Foundry

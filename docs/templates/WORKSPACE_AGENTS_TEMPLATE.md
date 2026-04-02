@@ -17,5 +17,5 @@ When the IDE is opened at the workspace root:
 
 ## Canonical ownership
 - workspace shell repo owns routing and cross-repo context
-- `engineering-os-v1` owns standards and templates
+- `delivery-foundry` owns standards and templates
 - `agent-harness-kit` owns runtime agent assets

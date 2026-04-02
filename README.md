@@ -1,10 +1,10 @@
-# Engineering OS v1
+# Delivery Foundry
 
 Opinionated engineering operating system for building high-quality web applications and agentic systems.
 
 ## Purpose
 
-This repository converts architectural standards into executable artifacts:
+This repository converts delivery and engineering standards into executable artifacts:
 
 - templates that force structured thinking
 - scaffolds that reduce setup entropy

@@ -4,7 +4,7 @@ This audit records the consolidation status of every file from the deprecated le
 - `/Users/nectios/nekotori/dev/tools/agent-development-os`
 
 ## Status legend
-- **Consolidated**: content is now represented canonically in `engineering-os-v1`
+- **Consolidated**: content is now represented canonically in `delivery-foundry`
 - **Superseded**: a richer or more appropriate canonical file already existed and now serves the role
 
 ## File-by-file audit

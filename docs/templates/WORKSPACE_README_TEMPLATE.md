@@ -9,7 +9,7 @@ This repository is the workspace shell opened in Cursor, Windsurf, VS Code, Anti
 It is not the canonical source of engineering standards or agent runtime logic.
 
 ## Canonical siblings
-- `engineering-os-v1` — engineering standards, templates, scaffolds, policies
+- `delivery-foundry` — engineering and delivery standards, templates, scaffolds, policies
 - `agent-harness-kit` — runtime agent skills, prompts, extensions, adapters
 
 ## Typical layout

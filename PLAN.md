@@ -1,9 +1,9 @@
-# Engineering OS v1 Plan
+# Delivery Foundry Plan
 
 Updated: 2026-03-20
 
 ## 1. Objective
-Engineering OS v1 exists to turn software standards into executable delivery assets so teams and coding agents can ship safely and consistently.
+Delivery Foundry exists to turn software standards into executable delivery assets so teams and coding agents can ship safely and consistently.
 
 Primary outcomes:
 - reusable standards and templates (`docs/`, `policies/`, `.codex/`)

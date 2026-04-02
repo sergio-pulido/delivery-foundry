@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Mission
-Maintain Engineering OS v1 as a reliable standards-plus-scaffolding system where generated projects are reproducible, verifiable, and safe for human and agent collaboration.
+Maintain Delivery Foundry as a reliable standards-plus-scaffolding system where generated projects are reproducible, verifiable, and safe for human and agent collaboration.
 
 ## Repository Intent
 This repo has two connected products:

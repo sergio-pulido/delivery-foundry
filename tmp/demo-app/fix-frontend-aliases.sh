@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="engineering-os-v1/scaffolds-next"
+ROOT="delivery-foundry/scaffolds-next"
 
 cat > "$ROOT/kits/frontend-core-kit/files/apps/web/tsconfig.json" <<'JSON'
 {
